@@ -6,24 +6,28 @@
 \label{subsec:ea-vulnerabilidad}
 % -----------------------------------------------------------------------
 
-El estudio de la vulnerabilidad en sistemas de transporte ha transitado, según
-\citet{lotero2014vulnerabilidad}, del análisis geográfico y estadístico clásico
-hacia un enfoque topológico basado en la teoría de redes complejas. Desde esta
-perspectiva, la red se modela como un grafo $\grafo = \{\nodos, \aristas\}$
+Según
+\citet{lotero2014vulnerabilidad} el los estudios 
+de la vulnerabilidad en sistemas de transporte han pasado, , del análisis geográfico y estadístico clásico
+hacia un enfoque topológico basado en  teoría de redes complejas. Desde esta
+teoría, la red se modela como un grafo $\grafo = \{\nodos, \aristas\}$
 donde los nodos corresponden a estaciones y paradas, y las aristas a las
-conexiones operadas entre ellas, lo que hace accesibles al análisis algorítmico
-las propiedades estructurales del sistema. La capacidad de mantener funciones
+conexiones operadas entre ellas, lo que hace accesibles a los grafos al análisis algorítmico
+las propiedades estructurales de los sistemas de transporte. 
+La capacidad de de resiliencia de redes de transporte 
 ante fallas o ataques sobre nodos y aristas ---denominada indistintamente
 \termino{robustez}, \termino{resiliencia} o \termino{vulnerabilidad}--- es la
 propiedad que fundamenta esta investigación.
 
-La definición del término, sin embargo, no registra consenso único.
+La definición de robustez, resiliencia o vulnerabilidad en redes de transporte
+, sin embargo, no tiene un consenso único.
 \citet{holmgren2006vulnerability} la entiende como la sensibilidad del sistema
 de infraestructura a amenazas y perturbaciones; \citet{nagurney2009fragile} la
 formulan como la cuantificación del impacto producido por la remoción de un
 componente sobre el desempeño de la red; \citet{ouyang2009vulnerability} la
 operacionalizan como la disminución de eficiencia de la red tras un ataque o
-falla. Esta investigación adopta la tercera perspectiva: su formulación en
+falla. Esta investigación adopta la  perspectiva de \citet{ouyang2009vulnerability}:
+ su formulación en
 términos de eficiencia permite traducir el concepto directamente en métricas
 computables sobre el grafo.
 
@@ -35,10 +39,11 @@ comportamiento de la red ante la eliminación de uno o varios de sus elementos
 ser aleatoria (simulando una falla fortuita) o dirigida a los elementos más
 importantes (simulando un ataque).
 
-Desde esta perspectiva, la vulnerabilidad estructural se manifiesta en el cambio
-de las \termino{geodésicas} del grafo tras la perturbación. Estos caminos de
+Por lo que, la vulnerabilidad  se manifiesta en el cambio
+de las \termino{geodésicas} del grafo tras la perturbación. Los caminos de
 menor longitud (\textit{shortest paths}) entre pares de nodos constituyen el
-indicador central: si la eliminación de un nodo incrementa significativamente su
+indicador central de la vulnerabilidad: si la eliminación de un nodo incrementa 
+significativamente su
 longitud media o desconecta componentes del grafo, ese nodo es un punto de fallo
 crítico. \citet{albert2000error} demostraron que las redes con distribución
 libre de escala ---donde unos pocos \termino{hubs} concentran la mayoría de
@@ -46,9 +51,9 @@ conexiones--- son robustas ante fallas aleatorias pero vulnerables a ataques
 dirigidos sobre esos nodos centrales, patrón especialmente relevante para redes
 de transporte metropolitanas.
 
-Las medidas de centralidad constituyen, en consecuencia, los instrumentos
+Las medidas de centralidad constituyen los instrumentos
 fundamentales para la identificación de nodos críticos. Según
-\citet{lotero2014vulnerabilidad}, entre las más relevantes se encuentran: la
+\citet{lotero2014vulnerabilidad}, entre las medidas más relevantes se encuentran: la
 \termino{centralidad de grado nodal} (número de conexiones de un nodo), la
 \termino{centralidad de intermediación} (proporción de caminos más cortos entre
 pares de nodos que pasan por el nodo en cuestión), la
@@ -56,7 +61,8 @@ pares de nodos que pasan por el nodo en cuestión), la
 los demás) y los \termino{coeficientes de cohesión} (conectividad entre los
 vecinos de un nodo). En el modelo computacional implementado en este trabajo,
 estos indicadores se calculan algorítmicamente sobre el grafo de la red para
-identificar las estaciones cuya pérdida produciría el mayor impacto sistémico.
+identificar las estaciones cuya pérdida produciría el mayor impacto al sistema de
+transporte.
 
 Más allá de la topología, \citet{ouyang2009vulnerability} distinguen una
 \termino{vulnerabilidad funcional} que considera el desempeño operativo real de

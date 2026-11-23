@@ -21,12 +21,12 @@ Hasta la fecha de su investigación, \citet{fortin2016innovative} constatan la
 ausencia de una herramienta capaz de caracterizar sistemáticamente una red de
 transporte y registrar sus cambios en el tiempo de forma estructurada y
 automatizada. Para cubrir esa brecha proponen un método orientado a grafos: los
-datos \gtfs{} (\textit{General Transit Feed Specification}) se cargan en una
-base de grafos desde la que se calculan algoritmos de caminos mínimos y se
+datos \gtfs{} se cargan en una
+base de grafos desde la que se calculan  rutas más cortas y se
 derivan indicadores de desempeño de forma automatizada. La
-Figura~\ref{fig:gtfs-estructura} muestra cómo se relacionan los archivos del
-estándar. El presente trabajo
-adopta este enfoque; los datos \gtfs{} de la red de la \zmvm{} se procesan para
+Figura~\ref{fig:gtfs-estructura} muestra cómo se relacionan los archivos que 
+componen el estándar \gtfs{}. En el presente trabajo 
+los datos \gtfs{} de la red de la \zmvm{} se procesan para
 construir un grafo que integra la geometría de la red junto con las frecuencias
 y horarios de servicio de cada modo.
 
@@ -43,10 +43,10 @@ y horarios de servicio de cada modo.
    \fuentefigura{\citet{fortin2016innovative}, p.~21.}
 \end{figure}
 
-\citet{moreno2023} refuerzan este enfoque al plantear que una metodología
-robusta para la planeación requiere de una matriz origen-destino (\textsc{od}),
-una red georreferenciada y los algoritmos necesarios para calcular la asignación
-de flujos vehiculares. Señalan que el lenguaje Python y su ecosistema de
+\citet{moreno2023} refuerzan el enfoque 
+de la planeación basado en grafos al requerir de una matriz origen-destino (\textsc{od}),
+una red georreferenciada y los algoritmos  para calcular la asignación
+de flujos vehiculares. Los autores señalan que el lenguaje Python y su ecosistema de
 librerías constituyen una plataforma de reconocida eficacia para este propósito,
 dado que permite el desarrollo modular del \termino{software} de análisis, otorgando
 flexibilidad para actualizar los modelos y extender su alcance según las
@@ -58,14 +58,15 @@ Una de las contribuciones más relevantes de la planeación estratégica basada 
 grafos es la posibilidad de comparar cuantitativamente diferentes
 configuraciones de red antes de ejecutar cambios físicos en la infraestructura.
 \citet{fortin2016innovative} proponen explícitamente la
-\termino{comparación de redes} (\textit{Network Comparison}) como herramienta
+\termino{comparación de redes}  como herramienta
 central de la planeación: al calcular indicadores derivados de caminos mínimos
 sobre el grafo actual de la red y sobre un grafo hipotético que incorpora
 modificaciones ---como la adición de nuevas líneas o la reestructuración de
 rutas existentes---, es posible evaluar cuantitativamente el impacto de cada
 escenario sobre el desempeño del sistema antes de tomar decisiones de inversión.
 
-La investigación aplica exactamente esa lógica. Cuando se incorpora el corredor
+La investigación que se presenta en esta tesis
+ aplica exactamente esa lógica. Cuando se incorpora el corredor
 anillar al grafo de la \zmvm{}, el algoritmo de \dijkstra{} recalcula los
 caminos mínimos de toda la red; los resultados cuantifican cómo varía el tiempo
 de viaje entre cuadrantes periféricos y qué nodos de alta centralidad
@@ -73,7 +74,7 @@ redistribuyen carga. Esa cuantificación precede cualquier decisión de inversi�
 en infraestructura.
 
 \citet{moreno2023} complementan esta perspectiva al destacar que el desarrollo
-modular del \termino{software} de asignación permite adaptar el modelo a redes bimodales
+modular del \termino{software} de asignación permite adaptar el modelo a redes multimodales
 que integren distintos modos de transporte ---como los sistemas
 carretera-ferrocarril o superficie-metro--- y sus posibles intercambios a través
 de estaciones y puntos de transferencia, lo que amplía significativamente el
@@ -101,15 +102,17 @@ de transporte permite a las instituciones acumular capacidades analíticas
 reproducibles sin depender de licencias comerciales.
 
 Un método que se pueda repetir en otras ciudades necesita datos geoespaciales
-abiertos y estandarizados. Esta investigación usa dos fuentes: los
-\termino{feeds} \gtfs{} oficiales de los sistemas de transporte público de la
+abiertos y estandarizados. Esta investigación usa dos fuentes: el 
+conjunto de datos abiertos \gtfs{} oficiales de los sistemas de transporte público de la
 \zmvm{} y la cartografía de base que proviene de la información geográfica
-voluntaria (\textsc{vgi}, por sus siglas en inglés). Los trabajos que siguen
+voluntaria (\textsc{vgi}, por sus siglas en inglés). Los trabajos que se muestran en
+las siguiente secciones
 permiten juzgar si esas fuentes alcanzan para un análisis metropolitano y por
 qué conviene que las herramientas que las procesan sean abiertas y estén al
 alcance de los planificadores urbanos.
 
-La validez del análisis topológico propuesto descansa, en parte, en la calidad y
+La validez de los análisis topológicos propuestos en esta tesis 
+descansan, en parte, en la calidad y
 completitud de los datos geoespaciales de base. \citet{haklay2010good} demostró,
 mediante una comparación sistemática entre datos de OpenStreetMap y los del
 \textit{Ordnance Survey} del Reino Unido, que la información \textsc{vgi}
@@ -127,9 +130,10 @@ análisis también demostró que las ciudades latinoamericanas de escala compara
 a la \zmvm{} presentan coberturas superiores al promedio global, resultado del
 crecimiento sostenido de comunidades locales de cartografía colaborativa. Estos
 hallazgos sustentan la pertinencia de emplear datos \gis{} de fuentes abiertas
----en combinación con feeds \gtfs{} oficiales--- como insumo primario para el
+---en combinación con  \gtfs{} oficiales--- como insumo primario para el
 modelado de la red multimodal de la \zmvm{}. Por eso esta tesis recurre a
-OpenStreetMap donde no hay datos oficiales: de ahí se tomaron las paradas y los
+OpenStreetMap para complementar los datos oficiales \gtfs{}: 
+de OpenStreetMap se tomaron las paradas y los
 trazos del Mexibús y del Mexicable. La completitud que miden esos estudios es la
 de la red vial, no la de las paradas de transporte, así que su uso se declara
 como limitación (§\ref{subsec:limitaciones-datos}).

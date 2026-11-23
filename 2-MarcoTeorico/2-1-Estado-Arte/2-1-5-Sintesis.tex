@@ -10,8 +10,8 @@ La tendencia más clara es tratar la red de transporte como un grafo construido
 con datos \gtfs{}. \citet{fortin2016innovative} cargan los \termino{feeds} en
 una base de grafos para calcular caminos mínimos e indicadores;
 \citet{kujala2018} normalizan con el mismo estándar las redes de 25 ciudades, y
-\citet{ugur2025} miden la conectividad estación por estación. La segunda
-tendencia es el \termino{software} propio y abierto. \citet{moreno2023}
+\citet{ugur2025} miden la conectividad estación por estación. 
+Por otra parte, \citet{moreno2023}
 defienden el desarrollo modular en Python para que una institución acumule
 capacidad de análisis sin pagar licencias, y la cartografía colaborativa ya
 cubre buena parte de la red vial de las ciudades latinoamericanas grandes
@@ -44,10 +44,12 @@ brecha que describe \citet{gurstein2011open}: los datos abiertos sirven poco si
 no hay herramientas para quien no programa.
 
 \label{subsec:datos-herramienta-replicable}
-Esta investigación responde a esa brecha con una cadena de tres motores de
-código abierto. \texttt{Apímetro} reúne y normaliza los \termino{feeds}
-\gtfs{}, \texttt{VFTModel} calcula los indicadores y
-\texttt{Transport-gis-zmvm-mjg} los lleva a mapas que un urbanista puede leer sin
+Esta investigación responde a los tres vacíos que se comentan en la párrafo
+anterior con una cadena de tres motores de
+código abierto. \texttt{Apímetro} reúne y normaliza los datos abiertos
+\gtfs{}, \texttt{VFTModel} calcula  indicadores topográficos para evaluar la red de trasnporte
+desde varias dimensiones, y
+\texttt{Transport-gis-zmvm-mjg} crea mapas que un urbanista puede leer sin
 saber programar. Ninguno depende de licencias comerciales, y la cadena se puede
 repetir en cualquier área metropolitana con \termino{feeds} \gtfs{} y
 cartografía \gis{} de base, algo que, según \citet{barrington2017world}, cumple
