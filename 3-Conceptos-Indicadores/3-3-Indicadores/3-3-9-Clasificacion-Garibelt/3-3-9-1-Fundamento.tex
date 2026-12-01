@@ -5,28 +5,28 @@
 \label{subsubsec:garibelt-compensabilidad}
 % =====================================================================
 
-Los cinco indicadores que integra este instrumento no son cinco formas distintas
-de medir lo mismo: son cinco dimensiones de un fenómeno que no admite una unidad
+Los cinco indicadores que integra este instrumento 
+son indicadores de un fenómeno que no admite una unidad
 de medida única. La cobertura~$C$ opera sobre fracciones del territorio; el
 tiempo promedio~$T$ recoge la experiencia del usuario en minutos; la
 intermediación~$B(v)$ describe la posición de cada nodo en la estructura del
-grafo. Reunir estas magnitudes en un solo número es técnicamente posible, pero
-produce una cifra que oscurece más de lo que revela. La Clasificación Garibelt
-propone una salida distinta: un tablero de cinco lecturas donde cada dimensión
+grafo. Reunir estos indicadores en uno solo  es técnicamente posible, pero
+produce una indicadores que oscurece más de lo que revela. La Clasificación Garibelt
+propone un tablero de cinco lecturas donde cada dimensión
 conserva su propio rango y su propio significado, y donde las diferencias
 estructurales permanecen visibles.
 
-Agregar cinco indicadores en un promedio parece resolver el problema de la
-heterogeneidad, pero introduce otro: el sesgo de compensabilidad. Hay
-compensabilidad cuando un valor alto en una dimensión cubre, dentro del
-promedio, un valor bajo en otra. Dos dimensiones cerca de 1 pueden llevar el
-índice a la mitad de la escala aunque una tercera esté junto a 0, y el número
-final ya no deja ver esa tercera \citep{hossain2024}. \citet{deng2023}
+Agregar cinco indicadores en un promedio 
+introduce un sesgo de compensabilidad. Hay
+compensabilidad cuando un valor alto en un indicador cubre, dentro del
+promedio, un valor bajo. Dos indicadores cerca de 1 pueden llevar al promedio
+ a la mitad de la escala aunque un tercer indicador esté junto a 0, y el promedio final
+   esconde el tercer indicador \citep{hossain2024}. \citet{deng2023}
 documentan este riesgo en redes multimodales: la concentración de flujo en
 nodos clave no queda visible en índices compuestos, y esa invisibilidad
 dificulta la priorización de intervenciones. La
-Figura~\ref{fig:compensabilidad-garibelt} lo muestra con la Red~$\beta$: el
-índice ponderado da $0.56$, en el intervalo 0.50--0.75, mientras el Espectro
+Figura~\ref{fig:compensabilidad-garibelt}  muestra con la Red~$\beta$ el caso que se menciona en teste párrafo,
+ el índice ponderado da $0.56$, en el intervalo 0.50--0.75, mientras el Espectro
 MJG deja a la vista que la eficiencia de ruta vale 0.20.
 
 \begin{figure}[htbp]
@@ -47,16 +47,16 @@ MJG deja a la vista que la eficiencia de ruta vale 0.20.
 \phantomsection\label{subsubsec:garibelt-normalizacion}
 % =====================================================================
 
-Resolver el problema de las unidades heterogéneas no es lo mismo que sumarlas:
-es calibrarlas. Llevar magnitudes distintas a una escala común sirve para que
-sean comparables en un mismo tablero, no para operarlas aritméticamente.
+
+Llevar magnitudes distintas a una escala común sirve para que
+sean comparables en un mismo tablero.
 \citet{kujala2018} construyeron un repositorio de indicadores de redes de
 transporte para 25 ciudades normalizando los datos \gtfs{} de cada una, pero sin
-producir un índice global: el resultado de su trabajo es un perfil
-multidimensional por ciudad, precisamente porque normalizar y agregar son
-operaciones con propósitos distintos. La Clasificación Garibelt sigue esa misma
-lógica: normaliza para que las cinco dimensiones se lean en la misma escala, no
-para sumarlas.
+producir un índice global. El resultado de su trabajo es un perfil
+multidimensional por ciudad. 
+La Clasificación Garibelt sigue esa misma
+lógica de normalizar para que los cinco indicadores
+ se lean en la misma escala para asi XXXXXXXX (falta cerrar esta frase con algo).
 
 % =====================================================================
 \paragraph{Calibraciones distintas para naturalezas distintas.}
@@ -69,14 +69,15 @@ criterio al desarrollar el índice de Objetivos de Desarrollo Sostenible: el
 Paso~5 de las guías de la \textsc{ocde} exige que el método de normalización se
 ajuste tanto al marco teórico de la variable como a las propiedades de su
 distribución. En la Clasificación Garibelt esto se traduce así: $T$ se normaliza
-contra un rango fijo de 85–180 min, definido como supuesto del autor ---85 min
-como tiempo de referencia del modelo y 180 min como cota de un traslado
-inaceptable---, porque se mide en minutos y admite cotas con lectura directa;
-$DI$ se normaliza contra sus límites teóricos ($1.0$–$2.5$), porque la teoría de
+contra un rango fijo de 85–180 min. En este trabajo
+este rango esta dado ya que se supone que 85 min
+es un tiempo de referencia del modelo y 180 min es un tiempo 
+de traslado inaceptable en la \zmvm{}. 
+$DI$ se normaliza contra sus límites teóricos ($1.0$ y $2.5$), porque la teoría de
 grafos define con precisión cuándo una ruta es óptima y cuándo es
 inaceptablemente desviada; $FC$ usa percentiles del propio conjunto de datos, porque su
 significado es relativo al comportamiento de la red analizada; y $B(v)$ se
-transforma mediante el índice de Gini, que captura si el flujo de intermediación
+normaliza mediante el índice de Gini, que captura si el flujo de intermediación
 está concentrado o distribuido.
 
 % =====================================================================
@@ -93,5 +94,6 @@ para conectar orígenes con destinos; $B(v)$ señala si esa eficiencia depende d
 pocos nodos o está distribuida; $C$ informa qué fracción del territorio
 metropolitano queda dentro del radio de caminata de alguna parada; $FC$ refleja
 cuántas rutas convergen en cada nodo, funcionando como proxy de la oferta
-temporal. La condición socioeconómica del usuario ---el cuarto componente de
-Bocarejo y Oviedo--- queda diferida a la versión~2 del instrumento.
+temporal. La condición socioeconómica del usuario, el cuarto componente de
+\citet{bocarejo2012}, queda para 
+trabajo futuro.

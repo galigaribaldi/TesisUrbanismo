@@ -5,20 +5,30 @@
 %                   Glosario de Términos Instrumentales
 % =============================================================================
 
+% =============================================================================
+%  NOTA — Organización de los capítulos 2 y 3
+%
+%  Muchos de los conceptos definidos en esta sección se utilizan previamente
+%  en el Capítulo 2. Considero que sería conveniente presentar primero las
+%  definiciones de los conceptos fundamentales, de modo que el lector cuente
+%  con las bases conceptuales necesarias antes de abordar el estado del arte
+%  y el marco teórico. Sugiero valorar la posibilidad de invertir el orden
+%  de los capítulos 2 y 3.
+% =============================================================================
+
 \section{Definición de Conceptos Fundamentales}
 \label{sec:conceptos-fundamentales}
 
 Para analizar una red de transporte público con herramientas computacionales
-hay que fijar primero los términos con que se describe el sistema y se diseñan
-las intervenciones. Este capítulo lo hace en dos partes. La primera es un
+hay que presentar los términos 
+que se usaran a lo largo de esta tesis. Este capítulo lo hace en dos partes. 
+La primera es un
 glosario de los conceptos instrumentales que la investigación usa en todos sus
 capítulos, desde los estándares de datos abiertos hasta la representación
 matemática de la red. La segunda da la definición operativa de los cuatro
 conceptos en que se apoya la metodología ---vulnerabilidad urbana, planeación
 estratégica, eficiencia urbana e interconectividad entre redes---; su revisión
-bibliográfica está en el estado del arte (§\ref{sec:estado-arte}). Ningún
-término técnico de los capítulos posteriores llega al lector sin una definición
-previa.
+bibliográfica está en el estado del arte (§\ref{sec:estado-arte}). 
 
 % -----------------------------------------------------------------------
 \subsection{Glosario de términos instrumentales}
@@ -39,7 +49,8 @@ información espacial heterogéneas ---geometría de paradas, trazados de rutas,
 población censal y red vial--- para calcular indicadores de cobertura y
 accesibilidad sobre un mismo marco georreferenciado \citep{ugur2025}. En esta
 investigación, el \gis{} se implementa con herramientas de código abierto
----PostGIS, GeoPandas y QGIS--- \citep{mappinggis2024, mappinggis2020}, cuya cadena de procesamiento produce los
+---PostGIS, GeoPandas y QGIS--- \citep{mappinggis2024, mappinggis2020}, 
+cuya cadena de procesamiento produce los
 indicadores definidos en \autoref{sec:indicadores-formulas}.
 
 \subsubsection*{Información Geográfica Voluntaria (\textsc{vgi})}
@@ -55,11 +66,7 @@ será indispensable si se construyen grafos de acceso peatonal para sustituir lo
 \termino{buffers} del Indicador de Cobertura $C$ por isócronas
 (§\ref{subsec:indicador-cobertura}).
 
-Su completitud supera el 80\,\% a escala global, con valores especialmente altos
-en ciudades latinoamericanas de la talla de la \zmvm{}; la precisión posicional
-en zonas urbanas densas no difiere significativamente de la de fuentes
-cartográficas institucionales \citep{barrington2017world, haklay2010good}, lo
-que sustenta su uso como complemento de la cartografía oficial en este análisis.
+
 
 \subsubsection*{Estándar de datos abiertos de transporte (\gtfs{})}
 \phantomsection\label{subsubsec:glosario-gtfs}
@@ -70,7 +77,8 @@ publican rutas, paradas, frecuencias y horarios de forma interoperable
 Portland, Oregón, hoy lo adoptan más de 10\,000 operadoras en todo el mundo. En
 esta investigación, los feeds \gtfs{} de todos los modos de la red de movilidad
 integrada de la \cdmx{} ---disponibles en el portal de datos abiertos de la
-ciudad \citep{adip_gtfs_2024}--- constituyen el insumo primario que el \texttt{Apímetro}
+ciudad \citep{adip_gtfs_2024}--- constituyen el insumo primario 
+que el \texttt{Apímetro}
 descarga e integra para construir el grafo multimodal de análisis
 (§\ref{sec:apimetro-intro}).
 
@@ -80,10 +88,13 @@ La normalización de datos es el proceso mediante el cual registros de distintas
 fuentes se reorganizan en un esquema relacional canónico, libre de redundancias
 y anomalías de actualización \citep{ramakrishnan2003}. En el contexto de esta
 investigación, cada sistema de transporte de la \zmvm{} opera bajo un orden de
-gobierno diferente ---federal, estatal o municipal--- y genera sus propios feeds
+gobierno diferente ---federal, estatal o municipal--- y genera sus propios 
+datos abiertos
 \gtfs{} con convenciones de nomenclatura, codificación y granularidad temporal
-distintas. El \texttt{Apímetro} aplica este proceso sobre \textsc{postgresql}
-\citep{postgresql2024}, lo que transforma esos feeds heterogéneos en un esquema
+distintas. El \texttt{Apímetro} normaliza los datos de entrada
+usando \textsc{postgresql}
+\citep{postgresql2024}, lo que transforma esos los datos abiertos heterogéneos 
+en un esquema
 unificado; condición indispensable para construir el grafo multimodal $\grafo$
 descrito en el \autoref{ch:Capas-codigo}.
 
@@ -91,7 +102,7 @@ descrito en el \autoref{ch:Capas-codigo}.
 \phantomsection\label{subsubsec:glosario-grafo}
 Un grafo de transporte es la representación matemática de la red en la que cada
 parada o estación corresponde a un nodo $v \in \nodos$ y cada conexión operada
-entre dos paradas es una arista dirigida $e \in \aristas$
+entre dos paradas es arco $e \in \aristas$
 \citep{newman2010networks}. La función de peso $W: \aristas \to \mathbb{R}^+$
 asigna a cada arista el costo compuesto de recorrerla ---tiempo de viaje, tiempo
 de espera y, cuando aplica, penalización por transbordo---, de modo que la
@@ -107,33 +118,28 @@ La red de transporte multimodal de la \zmvm{} comprende doce sistemas de
 transporte ---Metro, Metrobús, Trolebús, Tren Ligero, Tren Suburbano, Tren
 Interurbano, Cablebús, Mexicable, Mexibús, \textsc{rtp}, Corredores
 Concesionados y Pumabús--- integrados bajo una estructura unificada de análisis
-\citep{semovi2020diagnostico}. En términos de grafo, las aristas de trayecto
-representan los recorridos dentro de cada línea; las aristas de transferencia
+\citep{semovi2020diagnostico}. En términos de grafo, los arcos de trayecto
+representan los recorridos entre las paradas de cada modod;
+los arcos de transferencia
 conectan modos distintos en el mismo punto físico, con un peso que refleja el
 tiempo de caminata entre andenes y el tiempo de espera según la frecuencia del
 servicio \citep{molinero2002}.
 
 \subsubsection*{\textit{Hub} y Centro de Transferencia Modal (\textsc{cetram})}
 \phantomsection\label{subsubsec:glosario-hub-cetram}
-En la teoría de redes, un \termino{hub} es un nodo con un grado de conexión
+Un \termino{hub} es un nodo con un grado de conexión
 excepcionalmente alto respecto a la distribución del resto del sistema
 \citep{newman2010networks}. En el transporte metropolitano de la \cdmx{}, los
-Centros de Transferencia Modal (\textsc{cetram}) ---Pantitlán, Indios Verdes,
-Cuatro Caminos y Taxqueña, entre otros--- concentran la articulación entre las
-redes capilares de superficie y las arterias masivas en términos de afluencia de
-pasajeros \citep{semovi2020diagnostico}. Por redes capilares de superficie se
+Centros de Transferencia Modal (\textsc{cetram}) como Pantitlán, Indios Verdes,
+Cuatro Caminos y Taxqueña concentran la articulación entre las
+redes de transporte público de superficie y las redes de transporte
+masivas  \citep{semovi2020diagnostico}. 
+Por redes de superficie se
 entienden aquí las rutas que circulan por la vialidad, en su mayoría sin vía
-propia y con paradas cercanas entre sí ---la \textsc{rtp}, los Corredores
-Concesionados, el Trolebús y el Pumabús---, y que llevan a los usuarios desde
-las colonias hasta las estaciones de los modos masivos. Sin embargo, la alta afluencia de un
-nodo no implica necesariamente una alta centralidad topológica: el análisis de
-intermediación $B(v)$ presentado en la \autoref{subsec:fase3-centralidad}
-muestra que Tacubaya encabeza la jerarquía de intermediación de la red, mientras
-que los \textsc{cetram} formales quedan lejos de los primeros lugares: el mejor
-ubicado, Pantitlán, ocupa el lugar 100. Esta
-disociación entre volumen de pasajeros y posición topológica es un hallazgo
-relevante para la priorización de intervenciones
-\citep{lotero2014vulnerabilidad}.
+confinada y con paradas cercanas entre sí como el sistema \textsc{rtp}, 
+los Corredores
+Concesionados, el Trolebús y el Pumabús y que conectan a los usuarios 
+con los modos de transporte público masivos. 
 
 % D33-3 (#33, 2026-11-04): umbral fijo por percentil. Falta la cifra P99 de
 % B(v) de la corrida 2026-10-04 (NOTAS_TRANSPORT_GIS.md §4).
@@ -157,14 +163,7 @@ rendimientos parecidos a los de un tren por una fracción de su costo
 llegar al centro, el corredor traza un arco entre el área central y la primera
 corona periférica; une así los cuadrantes de la periferia entre sí y desvía
 flujos que de otro modo cargarían a los nodos de alta intermediación
-\citep{aldous2019optimal}. Hay dos proyectos recientes de este tipo: el
-orbital ferroviario de 90\,km de Melbourne \citep{suburbanrailloop2021} y la
-Gran Línea Circular de Moscú, de 70\,km, que se inauguró en 2023
-\citep{efe2023}. En la \zmvm{} la periferia no tiene vínculos directos de
-transporte estructurado entre cuadrantes \citep{obras2025}. Por eso esta
-investigación evalúa, como escenario de demostración metodológica, el impacto
-hipotético de corredores anillares en los cuatro cuadrantes del Anillo
-Periférico de la \cdmx{}.
+\citep{aldous2019optimal}. 
 
 Para el análisis comparativo se distinguen dos variantes hipotéticas del
 corredor anillar, según el modo que replican. El \textbf{Caso~2}, o Anillo MB,
@@ -184,8 +183,9 @@ los cinco indicadores topológicos calculados por \texttt{VFTModel} sobre el
 grafo multimodal de la \zmvm{}. Su propósito es revelar las fortalezas y
 debilidades estructurales de la red en cada dimensión de análisis de forma
 independiente; la normalización que emplea no agrega los indicadores en un
-escalar único, sino que los lleva a una escala común de lectura $[0,\,1]$ para
-permitir su clasificación. Esta distinción es central: siguiendo a
+escalar único, sino que los normaliza entre 
+$[0,\,1]$ para
+permitir una fácil clasificación. Siguiendo a
 \citet{hossain2024}, fusionar dimensiones inconmensurables genera el problema de
 \textit{compensabilidad}, donde un valor alto en eficiencia de ruta puede
 ocultar una vulnerabilidad estructural severa en la centralidad. El instrumento
@@ -200,7 +200,7 @@ tan cerca está de la cota inferior o de la superior que se fijaron para ella
 (§\ref{sec:indicadores-formulas}). Los intervalos se nombran solo por sus
 límites y no llevan calificativos: describen una posición en la escala, no un
 juicio sobre la red, y su validación frente a otras redes queda como trabajo
-futuro (Cuadro~\ref{tab:escala-garibelt}).
+futuro (ver Tabla~\ref{tab:escala-garibelt}).
 
 \begin{table}[htbp]
 \centering
@@ -228,11 +228,13 @@ intervalo en que cae. La definición formal, sus cinco dimensiones y los
 criterios de normalización de cada una se desarrollan en la
 \autoref{sec:indicadores-formulas}.
 
-\subsubsection*{Términos de arquitectura de \texorpdfstring{\termino{software}}{software}}
+\subsubsection*{Términos de arquitectura de 
+\texorpdfstring{\termino{software}}{software}}
 \phantomsection\label{subsubsec:glosario-software}
 
 Los siguientes términos corresponden a estándares y patrones de ingeniería de
-\termino{software} empleados en la implementación del \texttt{Apímetro}. Se definen aquí para que
+\termino{software} empleados en la implementación del \texttt{Apímetro}. 
+Se definen aquí para que
 el lector no especializado pueda seguir la descripción técnica del
 \autoref{ch:Capas-codigo} sin ambigüedad.
 
@@ -243,19 +245,20 @@ representación estándar para la comunicación entre servicios web modernos.
 
 \paragraph{GeoJSON.}
 Extensión del formato JSON para la codificación de objetos geográficos
----puntos, líneas y polígonos--- con sus atributos espaciales y temáticos
+(puntos, líneas y polígonos) con sus atributos espaciales y temáticos
 \citep{butler2016geojson}. El \texttt{Apímetro} entrega todos sus resultados en este
 formato.
 
 \paragraph{\api{} \textsc{rest}.}
-Estilo arquitectónico para sistemas de \termino{software} distribuidos que define seis
-restricciones ---entre ellas la interfaz uniforme y la ausencia de estado---
+Estilo arquitectónico para sistemas de \termino{software} 
+distribuidos que define seis
+restricciones, entre ellas la interfaz uniforme y la ausencia de estado
 que, aplicadas a servicios web sobre \textsc{http}, producen interfaces
 predecibles e interoperables \citep{fielding2000rest}.
 
 \paragraph{Arquitectura hexagonal (\textit{Ports and Adapters}).}
-Patrón de diseño que aísla la lógica central de la aplicación ---el
-\textit{dominio}--- de cualquier tecnología de entrada/salida mediante puertos
+Patrón de diseño que aísla la lógica central de la aplicación (el
+\textit{dominio}) de cualquier tecnología de entrada/salida mediante puertos
 abstractos e implementaciones intercambiables \citep{cockburn2005hexagonal}.
 Adoptado en el \texttt{Apímetro} para separar las reglas de procesamiento de grafos de
 sus adaptadores de persistencia y exposición de datos.
@@ -267,13 +270,14 @@ la concurrencia estructurada y la compilación rápida \citep{go2024spec}. El
 entrada/salida intensiva y su soporte nativo para concurrencia mediante
 \textit{goroutines}.
 
-\paragraph{Pipeline (cadena metodológica).}
+\paragraph{Cadena metodológica (\textit{Pipeline}).}
 Secuencia ordenada de etapas de procesamiento en la que la salida de cada fase
-es la entrada de la siguiente \citep{ramakrishnan2003}. En este trabajo, el
-término designa la cadena \texttt{Apímetro} $\to$ \texttt{VFTModel} $\to$ motor de indicadores que
+es la entrada de la siguiente \citep{ramakrishnan2003}. En este trabajo, 
+la cadena metodológica es \texttt{Apímetro} $\to$ \texttt{VFTModel} $\to$ motor de indicadores que
 transforma feeds \gtfs{} crudos en resultados de análisis urbano.
 
-\subsubsection*{Herramientas de \texorpdfstring{\termino{software}}{software} de la investigación}
+\subsubsection*{Herramientas de \texorpdfstring{\termino{software}}{software} 
+de la investigación}
 \phantomsection\label{subsubsec:glosario-herramientas}
 
 Esta investigación desarrolló tres herramientas de código abierto que articulan
@@ -281,7 +285,7 @@ la cadena metodológica completa. Se presentan aquí en una línea cada una; su
 arquitectura técnica se documenta en el \autoref{ch:Capas-codigo}.
 
 \paragraph{\texorpdfstring{\texttt{Apímetro}}{Apímetro}.}
-Motor de adquisición e integración de datos: descarga, normaliza y unifica feeds
+Motor de adquisición e integración de datos: descarga, normaliza y unifica los datos abiertos
 \gtfs{} de múltiples operadores en el esquema relacional de \textsc{postgresql},
 produciendo el archivo Geojson multimodal $\grafo$ que alimenta el análisis
 (§\ref{sec:apimetro-intro}).
@@ -293,14 +297,14 @@ cobertura, eficiencia, centralidad y robustez definidos en la
 separar la lógica analítica de sus adaptadores de datos.
 
 \paragraph{\texorpdfstring{\texttt{Transport-gis-zmvm-mjg}}{Transport-gis-zmvm-mjg}.}
-Capa de visualización geoespacial: transforma los resultados del \texttt{VFTModel} en
+Capa de visualización geoespacial que transforma los resultados del \texttt{VFTModel}
+ en
 capas cartográficas comparables entre escenarios base e hipotéticos, exportadas
 en formato GeoJSON para su publicación en el portal de datos abiertos.
 
-\medskip
-
-Los términos definidos en este glosario aparecen de forma recurrente en los
+Los términos definidos en esta sección aparecen de 
+forma recurrente en los
 capítulos metodológicos y de resultados. Que figuren aquí antes de cualquier
-desarrollo analítico garantiza que los Objetivos Específicos del 1 al 5 ---que
-los invocan directamente en su formulación (§\ref{subsec:obj-especificos})---
+desarrollo analítico garantiza que los Objetivos Específicos del 1 al 5 
+ que se muestran en la Sección §\ref{subsec:obj-especificos}
 puedan leerse sin ambigüedad desde el inicio del documento.

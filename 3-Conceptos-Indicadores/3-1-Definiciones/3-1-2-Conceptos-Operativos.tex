@@ -18,7 +18,7 @@ la diferencia entre fallas aleatorias y ataques dirigidos, se revisan en
 
 La fragilidad estructural revisada en §\ref{subsec:ea-vulnerabilidad} es el
 sustento teórico del Objetivo Específico~3 (§\ref{subsec:obj-especificos}):
-localizar los nodos cuya remoción comprometería la conectividad global del
+localizar los nodos cuya remoción comprometería la conectividad  del
 sistema. Los indicadores de Centralidad de Intermediación $B(v)$ y Robustez
 Geométrica $\Delta E$, definidos en §\ref{subsec:centralidad-intermediacion} y
 §\ref{subsec:robustez-geometrica}, son la operacionalización computacional de los
@@ -31,24 +31,25 @@ La planeación estratégica del transporte consiste aquí en probar un cambio de
 la red sobre su modelo antes de construirlo: se calculan los mismos indicadores
 en la red actual y en la red modificada y se comparan, lo que
 \citet{fortin2016innovative} llaman \termino{comparación de redes}. Los
-antecedentes de esta forma de planear están en §\ref{subsec:ea-herramientas-datos}.
+antecedentes de esta forma de planear se discuten en la
+Sección §\ref{subsec:ea-herramientas-datos}.
 
-La comparación cuantitativa de redes es el núcleo metodológico del Objetivo
-Específico 5 (§\ref{subsec:obj-especificos}): calcular los indicadores $DI$, $T$
+La comparación  de redes es el núcleo metodológico del Objetivo
+Específico 5 (§\ref{subsec:obj-especificos}); calcular los indicadores $DI$, $T$
 y $B(v)$ sobre la red actual y sobre la red ampliada con el corredor anillar, y
-comparar los resultados, es esta forma de planeación estratégica aplicada al
-caso de la \zmvm{}. Con ella se evalúa el Anillo Periférico como escenario
+comparar los resultados. 
+La comparación de redes  evalúa el Anillo Periférico como escenario
 hipotético. Los resultados del Capítulo~\ref{ch:analisis-red-anillo} no
-anticipan cómo operaría el corredor; muestran qué cambia en la red al agregarlo,
-bajo los supuestos que ahí se declaran.
+anticipan cómo operaría el corredor; muestran cómo cambia la red al agregar 
+una ruta de transporte público masivo anillar.
 
 \subsubsection*{Eficiencia Urbana}
 \phantomsection\label{subsec:eficiencia-urbana}
 
 La eficiencia urbana de una red de transporte es su capacidad para unir
-cualquier par de puntos por el camino de menor costo ---en tiempo, transbordos
-o distancia--- y para que la población alcance sus destinos en tiempos
-razonables. La literatura la mide en tres planos, topológico, operativo y
+cualquier par de puntos por el camino de menor costo (en tiempo, transbordos
+o distancia) . 
+La literatura la mide en tres planos, topológico, operativo y
 espacial, que se revisan en §\ref{subsec:ea-indicadores}.
 
 A cada plano le corresponde uno de los indicadores que pide el Objetivo
@@ -62,20 +63,20 @@ tres dan el diagnóstico de la red actual de la \zmvm{}.
 \phantomsection\label{subsec:interconectividad}
 
 La interconectividad entre redes es el grado en que modos y líneas distintos
-funcionan como un solo sistema. En el grafo se representa con aristas de
+funcionan como un solo sistema. En el grafo se representa con arcos de
 transferencia entre nodos de modos o líneas diferentes, y su calidad se mide en
 cada parada (§\ref{subsec:ea-indicadores}).
 
 \label{subsubsec:grafo-multimodal}
 La representación matemática de la interconectividad entre redes exige la
 construcción de un \termino{grafo multimodal} en el que coexistan, sobre una
-misma estructura topológica, los nodos y aristas de los distintos modos de
-transporte, vinculados mediante aristas artificiales de transferencia
+misma estructura topológica, los nodos y arcos de los distintos modos de
+transporte, vinculados mediante arcos artificiales de transferencia
 debidamente ponderadas. \citet{mishra2015} señalan que, a diferencia de un
-enlace en una red vial ---que es un segmento físico que conecta un nodo con
-otro---, un enlace en una red de transporte público multimodal forma parte de
+enlace en una red vial, que es un segmento físico que conecta una parada con
+otra, un enlace en una red de transporte público multimodal forma parte de
 una línea que sirve una secuencia de paradas; dado que diferentes líneas pueden
-servir una misma parada, pueden existir múltiples aristas entre los mismos nodos
+servir una misma parada, pueden existir múltiples arcos entre los mismos nodos
 del grafo, lo que exige representaciones formales más complejas que las de una
 red monomodal.
 
@@ -84,8 +85,8 @@ metropolitana se representa como un grafo dirigido y ponderado
 $\grafo = \{\nodos,\, \aristas,\, W\}$, donde $\nodos$ comprende el conjunto de
 todas las paradas de todos los modos, $\aristas$ incluye tanto las aristas de
 trayecto (intra-línea) como las aristas de transferencia (inter-modo), y $W$ es
-la función de peso que asigna a cada arista un costo compuesto ---tiempo de
-viaje, tiempo de espera, tiempo de caminata--- calculado a partir de los datos
+la función de peso que asigna a cada arista un costo compuesto (tiempo de
+viaje, tiempo de espera, tiempo de caminata) calculado a partir de los datos
 \gtfs{} de la red. Sobre este grafo unificado, los algoritmos de caminos mínimos
 permiten evaluar la interconectividad del sistema de manera integral: una
 transferencia deficiente se traduce en un peso elevado en la arista de

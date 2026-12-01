@@ -5,17 +5,17 @@
 \label{subsec:alimentacion-capilar}
 % -----------------------------------------------------------------------
 
-Una vez que las estaciones están georreferenciadas y las aristas de la red están
+Una vez que las estaciones están georreferenciadas y las arcos de la red están
 conectadas, el siguiente paso es identificar el rol funcional de cada nodo en la
 jerarquía del sistema. \citet{lee2008}, en su análisis estadístico de la red de
 metro de Seúl, establecen que cada estación puede caracterizarse por dos
 propiedades complementarias: su \termino{grado} ($k$), definido como el número
-de conexiones (aristas) que entran o salen del nodo, y su \termino{fuerza}
+de conexiones (arcos) que entran o salen del nodo, y su \termino{fuerza}
 ($s$), definida como la suma de los pesos (flujos de pasajeros) de todos los
 enlaces conectados a esa estación.
 
-Los autores muestran que la fuerza se reparte de forma desigual: un pequeño
-número de estaciones ---los grandes concentradores o \textit{hubs}--- acumula
+\citet{lee2008} muestran que la fuerza $s$ se reparte de forma desigual: un pequeño
+número de estaciones (\textit{hubs}) acumulan
 flujos de pasajeros desproporcionadamente elevados frente al resto. Este patrón
 es directamente relevante para la red de la \cdmx{}, donde los macro-CETRAMs
 (Pantitlán, Indios Verdes, Cuatro Caminos y Taxqueña, entre otros) operan como \textit{hubs}
@@ -40,21 +40,20 @@ Donde:
 \item $A_{ij}$ = Elemento de la matriz de adyacencia: 1 si la ruta de superficie
     $j$ conecta con la estación masiva $i$, 0 en caso contrario.
 \item $\peso{i}{j}$ = Peso de la conexión: capacidad de pasajeros por hora o
-flujo
-    real medido de la ruta $j$ en la estación $i$.
+flujo real medido de la ruta $j$ en la estación $i$.
 \end{itemize}
 
 
-\citet{lee2008} establecen que el peso $\peso{i}{j}$ de un enlace representa el
+\citet{lee2008} establecen que el peso $\peso{i}{j}$ de un arco representa el
 flujo de pasajeros que transita por él, y que la fuerza $s_i$ de una estación
 corresponde al número de pasajeros que llegan y parten de ella. La
 Ecuación~\eqref{eq:fuerza-nodal} es la definición general del indicador. El
-\texttt{VFTModel} implementa el caso particular $\peso{i}{j} = 1$: sin pesos,
-$FC_i$ se reduce al grado del nodo, es decir, al número de conexiones que llegan
-a la estación o salen de ella, y se calcula para todos los nodos del grafo, no
-solo para las estaciones de los sistemas masivos. Ponderar cada conexión por la
-capacidad o por el flujo observado de la ruta requiere datos de demanda por ruta
-que el modelo todavía no integra, y queda como trabajo futuro. La versión
+\texttt{VFTModel} implementa el caso particular donde $\peso{i}{j} = 1$ y
+$FC_i$ es el grado del nodo, es decir, al número de conexiones que llegan
+a la estación o salen de ella. 
+Ponderar cada conexión por la
+capacidad del modo o por el flujo observado de la ruta requiere datos de demanda por ruta
+que el modelo todavía no integra. La versión
 agregada por Macro-Hub, $FC_H$, se presenta en §\ref{subsec:fuerza-capilar}.
 
 \begin{figure}[H]
@@ -68,7 +67,8 @@ agregada por Macro-Hub, $FC_H$, se presenta en §\ref{subsec:fuerza-capilar}.
  \end{figure}
 
 El valor de $FC$ para la red de la \zmvm{} se presenta en
-§\ref{subsec:fuerza-capilar} y su cambio con el anillo, en
+
+§\ref{subsec:fuerza-capilar} y su cambio con el anillo se presenta en
 §\ref{subsec:anillo-fuerza-capilar}.
 
 
@@ -76,8 +76,8 @@ La implementación computacional de referencia para este indicador se encuentra
 en el \autoref{anx:indicadores-implementacion} (§\ref{anx:impl-capilar}).
 
 La Fuerza Capilar $FC$ complementa al indicador $C$ en la consecución del
-Objetivo Específico 4 (§\ref{subsec:obj-especificos}): mientras $C$ mide el
+Objetivo Específico 4 (§\ref{subsec:obj-especificos}). Mientras $C$ mide el
 alcance territorial de la red, $FC$ cuantifica la intensidad de la articulación
-capilar en cada nodo masivo, identificando cuáles de ellos concentran mayor
+capilar de cada nodo masivo, identificando cuáles de ellos concentran mayor
 presión de demanda y constituyen, por tanto, los candidatos prioritarios para la
 ampliación de la red con corredores perimetrales.

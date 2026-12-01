@@ -1,29 +1,29 @@
 % !TeX root = ../../tesis.tex
 
 % -----------------------------------------------------------------------
-\subsection{Robustez Geométrica --- Vulnerabilidad \texorpdfstring{($\Delta E$)}{(Delta E)}}
+\subsection{Robustez Geométrica  \texorpdfstring{($\Delta E$)}{(Delta E)}}
 \label{subsec:robustez-geometrica}
 % -----------------------------------------------------------------------
 
-La Robustez Geométrica es el indicador de mayor dependencia jerárquica del
-modelo: para calcularlo, se requiere conocer previamente qué nodo destruir
----dado por el Indicador de Centralidad de Intermediación (
-\autoref{subsec:centralidad-intermediacion})--- y medir el impacto de esa
-destrucción sobre el desempeño global ---dado por el Indicador de Tiempo de
-Viaje Promedio (\autoref{subsec:tiempo-viaje})---.
+La Robustez Geométrica $\Delta E$ es el indicador de mayor dependencia jerárquica del
+modelo. Para calcularl $\Delta E$ se requiere conocer previamente el Indicador de Centralidad de Intermediación 
+para saber cual nodo eliminar
+ y medir el impacto de esa
+eliminación sobre el Indicador de Tiempo de
+Viaje Promedio.
 
-\citet{lotero2014vulnerabilidad} definen la vulnerabilidad operativamente como
+\citet{lotero2014vulnerabilidad} definen la robustez geométrica operativamente como
 la disminución de la eficiencia de la red después de un ataque o falla. La
-metodología estándar para medir la robustez consiste en cuantificar el impacto
+metodología estándar para medir $\Delta E$ consiste en cuantificar el impacto
 de la remoción de un componente de la red, ya sea de forma aleatoria
----simulando una falla fortuita como el cierre de una estación por inundación o
-mantenimiento--- o de forma dirigida hacia los elementos más importantes,
-simulando un ataque a un nodo crítico. Los autores señalan que las redes con
+, simulando una falla fortuita como el cierre de una estación por inundación o
+mantenimiento, o de forma dirigida hacia los elementos más importantes,
+simulando un ataque a un nodo crítico. \citet{lotero2014vulnerabilidad} señalan que las redes con
 distribución libre de escala son robustas ante fallas aleatorias, pero altamente
 vulnerables ante ataques dirigidos a sus nodos más conectados, resultado que es
 la base teórica del experimento de fase final del presente trabajo.
 
-La Ecuación~\eqref{eq:robustez} mide cuánto cae la eficiencia de la red cuando
+La Ecuación~\eqref{eq:robustez} mide la robustez geométrica  cuando
 se retira un nodo o un conjunto de nodos:
 
 \begin{equation}
@@ -33,7 +33,7 @@ se retira un nodo o un conjunto de nodos:
 
 Donde:
 \begin{itemize}
-\item $\Delta E$ = Caída relativa de eficiencia de la red tras la remoción de un
+\item $\Delta E$ = Caída relativa de eficiencia de la red tras la eliminación de un
     nodo o conjunto de nodos (adimensional, rango $[0, 1]$).
 \item $E_0$ = Eficiencia global de la red en el estado completo. En su
     definición estándar \citep{latora2001efficient}, es el promedio del inverso
@@ -42,21 +42,22 @@ Donde:
     tiempo de viaje mínimo entre $i$ y $j$ y $N$ el número de nodos; un par
     desconectado aporta cero. En este trabajo se aproxima como el inverso del
     Tiempo de Viaje Promedio, $E_0 \approx 1 / T_{\text{completa}}$.
-\item $E_f$ = Eficiencia global de la red en el estado fallido (tras la remoción
+\item $E_f$ = Eficiencia global de la red en el estado fallido (tras la eliminación
     del nodo o nodos críticos), aproximada del mismo modo:
     $E_f \approx 1 / T_{\text{fallida}}$.
 \end{itemize}
 
-Las dos medidas no son equivalentes. El inverso de un promedio no es el promedio
+El inverso de un promedio no es el promedio
 de los inversos, y la aproximación tampoco puede registrar los pares que una
 remoción deja desconectados, porque $T$ solo se calcula entre pares conectados.
 El cálculo con la definición estándar queda como trabajo futuro
 (§\ref{subsec:vulnerabilidad-estructural}).
 
-Un valor $\Delta E \approx 0$ indica que la red es robusta: la pérdida del nodo
-no afecta significativamente el desempeño global (existen rutas alternativas
-eficientes). Un valor $\Delta E \to 1$ indica que la red es frágil: la pérdida
-de ese nodo produce una degradación severa del servicio.
+Un valor $\Delta E \approx 0$ indica que la red es robusta, es decir, la eliminación del nodo
+no afecta significativamente los tiempos de viaje ay que existen rutas alternativasque son 
+cercana a la ruta más corta que contiene el nodo que se eliminó. 
+Un valor $\Delta E \to 1$ indica que la red es frágil, es decir, la eliminación
+de ese nodo eleva los tiempos de viaje.
 
 
 \begin{figure}[H]
@@ -71,7 +72,6 @@ de ese nodo produce una degradación severa del servicio.
 
 El ejercicio exploratorio de $\Delta E$ sobre la red de la \zmvm{} se presenta
 en §\ref{subsec:vulnerabilidad-estructural}.
-
 
 La implementación computacional de referencia para este indicador se encuentra
 en el \autoref{anx:indicadores-implementacion} (§\ref{anx:impl-robustez}).

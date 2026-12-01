@@ -9,25 +9,25 @@
 \label{subsec:ruta-directa}
 % -----------------------------------------------------------------------
 
-El Factor de Desviación cuantifica qué tan eficiente es la topología de la red
-en términos geométricos puros: mide cuánto se alarga un viaje al estar obligado
-a seguir la infraestructura real de la red en lugar de desplazarse en línea
+El Factor de Desviación $DI$ cuantifica qué tan eficiente es la topología de la red.
+En términos geométricos  mide cuánto se alarga un viaje al  
+recorrer la infraestructura  de la red en lugar de desplazarse en línea
 recta entre origen y destino. \citet{fortin2016innovative} proponen este
 indicador como parte de su método orientado a grafos para caracterizar
 sistemáticamente redes de transporte a partir de datos \gtfs{}, donde el
-análisis de la topología implica calcular los caminos mínimos entre pares de
+análisis de $DI$ implica calcular los caminos mínimos entre pares de
 nodos y derivar indicadores de desempeño.
 
-Es importante precisar una limitación inherente: el $DI$ no incorpora los pesos
-ponderados de las aristas (tiempos reales, frecuencias, factores de congestión),
+Es importante precisar una limitación inherente; el $DI$ no incorpora los pesos
+ponderados de los arcos (tiempos reales, frecuencias, factores de congestión),
 sino únicamente la ubicación geométrica de los nodos. Es, por tanto, un
-indicador de la \termino{eficiencia estructural} de la red ---independiente de
-sus condiciones operativas--- y resulta especialmente útil para evaluar el
+indicador de la \termino{eficiencia estructural} de la red e independiente de
+sus condiciones operativas. Este indicador resulta especialmente útil para evaluar el
 trazado de nuevas rutas o comparar configuraciones alternativas antes de
-incorporar la dinámica de tráfico.
+incorporar nuevas rutas.
 
-La Ecuación~\eqref{eq:detour-factor} compara la distancia que impone la red con
-la distancia en línea recta entre los mismos dos nodos:
+La Ecuación~\eqref{eq:detour-factor} compara la distancia sobre la red de transporte contra
+la distancia en línea recta entre dos nodos:
 
 \begin{equation}
     DI = \frac{d_{\text{red}}(i,\, j)}{d_{\text{euclidiana}}(i,\, j)}
@@ -44,9 +44,9 @@ Donde:
     en km.
 \end{itemize}
 
-Un valor $DI = 1.0$ representa eficiencia geométrica perfecta (el trayecto en
-red coincide con la línea recta). Valores $DI \gg 1.0$ indican que la topología
-fuerza a los usuarios a rodeos significativos respecto al desplazamiento ideal.
+Un valor $DI = 1.0$ representa eficiencia geométrica perfecta (el trayecto sobre la
+red de transporte coincide con el trayecto en línea recta). Valores $DI \gg 1.0$ indican que la topología
+fuerza a los usuarios a rodeos significativos respecto al desplazamiento en línea recta.
 
 \begin{figure}[H]
     \centering
@@ -61,13 +61,12 @@ fuerza a los usuarios a rodeos significativos respecto al desplazamiento ideal.
 El valor de $DI$ para la red de la \zmvm{} se presenta en
 §\ref{subsec:factor-desviacion}.
 
-
 La implementación computacional de referencia para este indicador se encuentra
 en el \autoref{anx:indicadores-implementacion} (§\ref{anx:impl-detour}).
 
 El indicador $DI$ sirve primero al Objetivo Específico 2, como métrica del
 diagnóstico topológico de la red actual. También se planteó para el Objetivo
-Específico 5 (§\ref{subsec:obj-especificos}): se esperaba que el corredor
+Específico 5 (§\ref{subsec:obj-especificos}) donde se esperaba que el corredor
 anillar redujera el $DI$ entre pares origen-destino del Tercer y Cuarto
 Contorno. Ese contraste quedó fuera, porque el $DI$ solo se calculó para la red
 actual (§\ref{subsec:factor-desviacion}).

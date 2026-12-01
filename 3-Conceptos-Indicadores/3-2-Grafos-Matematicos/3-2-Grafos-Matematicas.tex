@@ -10,8 +10,8 @@
 El estudio formal de la teoría de grafos se remonta a 1736, cuando Leonhard
 Euler publicó su resolución al problema de los siete puentes de la ciudad de
 Königsberg. El núcleo de ese aporte residió en la capacidad de abstraer la
-geografía física de la ciudad ---dividida por el río Pregel en cuatro zonas
-terrestres--- hacia un esquema puramente relacional: las zonas se representaron
+geografía física de la ciudad 
+hacia un esquema puramente relacional: las zonas de la ciudad se representaron
 como puntos (vértices) y los puentes como líneas (aristas), de modo que el
 problema se resolviera no mediante la geometría física, sino a través de la
 configuración topológica del sistema, tal como se aprecia en la
@@ -107,14 +107,7 @@ Geográfica (\gis{}) permite un análisis avanzado de la conectividad urbana.
 \citet{fortin2016innovative} y \citet{adas2013} proponen el uso del estándar
 \textbf{General Transit Feed Specification (\gtfs{})} como fuente primaria para
 construir grafos dinámicos que integran la topología de la red con su ubicación
-georreferenciada. Esta convergencia permite generar indicadores clave de
-desempeño, como el \textbf{Factor de Desviación} (\termino{detour factor}, $DI$), que cuantifica la eficiencia
-geométrica del trazado comparando la distancia real en la red con la distancia
-euclidiana; asimismo, el uso de modelos de grafos expandidos en el tiempo
-facilita la evaluación de la accesibilidad dinámica considerando frecuencias
-reales y penalizaciones por transferencia
-\citep{fortin2016innovative, adas2013}.
-
+georreferenciada. 
 
 \phantomsection\label{subsec:implementaciones-grafos}
 La implementación de los algoritmos descritos en esta investigación se realiza
@@ -127,6 +120,6 @@ cada par origen-destino relevante, produciendo los insumos numéricos de los
 indicadores definidos en §\ref{sec:indicadores-formulas}. Hay alternativas
 libres en otros lenguajes, como JGraphT en Java, con estructuras y algoritmos
 equivalentes \citep{michail2019jgrapht}. La elección de Python responde al
-argumento de \citet{moreno2023}: el \termino{software} de análisis propio
+argumento de \citet{moreno2023} donde menciona que el \termino{software} de análisis propio
 basado en librerías de acceso libre permite a las instituciones acumular
 capacidades analíticas reproducibles sin depender de licencias comerciales.

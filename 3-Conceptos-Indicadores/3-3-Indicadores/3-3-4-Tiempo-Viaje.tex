@@ -5,19 +5,18 @@
 \label{subsec:tiempo-viaje}
 % -----------------------------------------------------------------------
 
-El Tiempo de Viaje Promedio es la métrica de desempeño global del sistema y el
+El Tiempo de Viaje Promedio $T$ es un indicador de desempeño global del sistema y el
 criterio de optimización central del modelo. \citet{aldous2019optimal} plantean
 que el criterio de optimalidad en el diseño de redes de transporte consiste en
-minimizar el tiempo promedio de viaje entre pares de puntos elegidos
-independientemente según su distribución en el territorio.
+minimizar el tiempo promedio de viaje entre parejas de puntos.
 
-Para la hipótesis de este trabajo interesa otro resultado de
-\citet{aldous2019optimal}. En su modelo, cuando la longitud total de la red
+Para la hipótesis de este trabajo también es de interés otro resultado de
+\citet{aldous2019optimal}. En el modelo de los autores cuando la longitud total de la red
 rebasa un valor crítico $L_c$, la topología óptima cambia de golpe y pasa a
 incluir un bucle o anillo. El modelo es idealizado; por eso aquí se toma como
 motivación teórica y no como prueba de que un corredor perimetral, como el
 Anillo Periférico, sea la mejor forma de ampliar la red de la \zmvm{}. Esa
-pregunta se examina con datos en el Capítulo~\ref{ch:analisis-red-anillo}.
+pregunta se examina a profundidad el Capítulo~\ref{ch:analisis-red-anillo}.
 
 La Ecuación~\eqref{eq:tiempo-promedio} promedia el tiempo mínimo de viaje entre
 todos los pares de nodos de la red:
@@ -39,8 +38,9 @@ Donde:
 
 El indicador $T$ se calculará en dos escenarios: la red metropolitana actual y
 la red con la incorporación del Anillo Periférico. La diferencia
-$\Delta T = T_{\text{actual}} - T_{\text{propuesto}}$ constituye la medida
-cuantitativa principal de la viabilidad de la propuesta.
+$\Delta T = T_{\text{actual}} - T_{\text{propuesto}}$ constituye el indicador
+que permite cuantificar el beneficio global de la propuesta de incorporar un sistema de transporte
+masivo en el anillo periférico.
 
 \begin{figure}[H]
     \centering
@@ -55,11 +55,10 @@ cuantitativa principal de la viabilidad de la propuesta.
 
 \subsubsection{Suposición Previa para la \zmvm{}}
 
-Los valores del Cuadro~\ref{tab:tiempo-promedio} son suposiciones esperadas y
+Los valores de la Tabla~\ref{tab:tiempo-promedio} son suposiciones esperadas y
 especulativas, planteadas antes de procesar la red para ilustrar cómo se lee el
-indicador; no son resultados. Se contrastan con el valor calculado en
-§\ref{subsec:tiempo-viaje-promedio} y con el escenario del
-Capítulo~\ref{ch:analisis-red-anillo}, y pueden no coincidir con ellos.
+indicador. 
+(di algo sobre los resultados que se muestran en la tabla)
 
 \begin{table}[H]
     \centering
@@ -76,7 +75,7 @@ Capítulo~\ref{ch:analisis-red-anillo}, y pueden no coincidir con ellos.
     \end{tabularx}
 \end{table}
 
-La implementación computacional de referencia para este indicador se encuentra
+La implementación computacional para este indicador se encuentra
 en el \autoref{anx:indicadores-implementacion} (§\ref{anx:impl-tiempo}). La
 proyección de paradas geográficas a nodos del grafo previa al cálculo de
 $t_{ij}$ se describe en §\ref{subsubsec:snapping}.

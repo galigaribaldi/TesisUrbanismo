@@ -5,9 +5,9 @@
 \label{subsec:friccion-vial}
 % -----------------------------------------------------------------------
 
-El Coeficiente de Fricción Vial es un multiplicador dinámico que corrige la
+El Coeficiente de Fricción Vial $CF_h$ es un multiplicador dinámico que corrige la
 sobreestimación de eficiencia que ocurre cuando se asigna a las rutas de
-transporte de superficie un tiempo de viaje ideal, sin considerar el efecto de
+transporte de superficie un tiempo de viaje  sin considerar el efecto de
 la congestión vehicular. \citet{fortin2016innovative} reconocen que los datos
 estandarizados del \gtfs{} representan únicamente horarios planificados, y que
 utilizar tiempos ajustados a las condiciones reales de tráfico devuelve
@@ -19,12 +19,12 @@ radicalmente distintos respecto a la congestión: los \termino{modos confinados}
 (Metro, Cablebús, Suburbano, Tren Ligero), que circulan en infraestructura
 segregada y mantienen un $CF = 1.0$ constante, y los
 \termino{modos de tráfico mixto} (RTP, Trolebús, Metrobús en tramos compartidos,
-microbuses concesionados), cuyo tiempo de viaje real se incrementa en función de
-la hora del día y las condiciones de la vialidad.
+microbuses concesionados), cuyo tiempo de viaje real se varía en función de
+la hora del día y las condiciones de congestión.
 
-El coeficiente compara el tiempo real de un tramo con el que tendría sin
-tránsito (Ecuación~\eqref{eq:friccion-vial}). Al despejarlo se obtiene el tiempo
-real a partir del ideal (Ecuación~\eqref{eq:tiempo-real}):
+El Coeficiente de Fricción Vial que se muestra en la Ecuación~\eqref{eq:tiempo-real} 
+compara el tiempo real de un tramo para cierto modo contra el tiempo que tendría el mismo recorrido sin
+congestión ni problemas operativos o del clima (Ecuación~\eqref{eq:friccion-vial}):
 
 \begin{equation}
     CF_h = \frac{T_{\text{real},h}}{T_{\text{ideal}}}
@@ -48,7 +48,6 @@ Donde:
 
 Los coeficientes de fricción que aplica el modelo según el derecho de vía se
 presentan en §\ref{subsec:fase2-cf}.
-
 
 El coeficiente $CF_h$ calibra las aristas de tráfico mixto del grafo construido
 en el Objetivo Específico 1 (§\ref{subsec:obj-especificos}): sin esta

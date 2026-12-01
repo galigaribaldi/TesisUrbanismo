@@ -9,16 +9,16 @@
 \label{subsec:indicador-cobertura}
 % -----------------------------------------------------------------------
 
-El nivel de cobertura es el indicador de entrada del modelo: el más
+El nivel de cobertura $C$ es el indicador de entrada del modelo: el más
 independiente de todos, pues su cálculo se realiza exclusivamente mediante
 análisis espacial y no requiere que el grafo de la red esté completamente
 interconectado. Mide la proporción del territorio urbano que queda dentro de una
 distancia caminable de algún nodo de la red de transporte.
 
-\citet{fortin2016innovative} explican en su sección de evaluación de
-accesibilidad que los indicadores de cobertura más comunes se calculan trazando
-áreas de influencia ---típicamente un \textit{buffer} de 500 metros o 400 metros
-como radio de caminata promedio aceptable--- alrededor de cada parada de la red.
+\citet{fortin2016innovative} explican 
+que los indicadores de cobertura más comunes se calculan trazando
+áreas de influencia, típicamente un \textit{buffer} de 500 metros o 400 metros
+como radio de caminata promedio aceptable, alrededor de cada parada de la red.
 A partir de estas áreas, es posible identificar la proporción de individuos o de
 empleos que quedan dentro de cierta distancia de la infraestructura de
 transporte, lo que permite evaluar el nivel de accesibilidad en el territorio y
@@ -60,24 +60,20 @@ alrededor de cada parada. A una velocidad peatonal de 4.5~km/h, ese radio
 equivale a unos 10.7 minutos de caminata en línea recta; la distancia real
 recorrida sobre la traza urbana suele ser mayor, por lo que el \termino{buffer}
 sobrestima el área efectivamente alcanzable. El cálculo se limita al área
-cubierta y no cruza todavía la capa de población.
+cubierta.
 
 Esta simplificación se declara como limitación del análisis. Una versión
 posterior de la herramienta podría sustituir el \termino{buffer} por
-\termino{isócronas}: polígonos trazados sobre la red vial de OpenStreetMap que
-marcan hasta dónde se llega a pie desde una parada en cierto tiempo. Como siguen
-las calles, dejan fuera lo que una vía rápida o un cuerpo de agua impide
-alcanzar. Si además se cruzan con la población por manzana del Censo de
+\termino{isócronas}. 
+. Si además los buffers o isocronas se cruzan con la población por manzana del Censo de
 Población y Vivienda 2020 del \textsc{inegi}, se obtiene la
-\termino{población cubierta}: la fracción de habitantes de la zona metropolitana
+\termino{población cubierta} que la fracción de habitantes de la zona metropolitana
 que vive dentro del área de influencia de alguna parada.
 
-El valor de $C$ para la red de la \zmvm{} se presenta en
-§\ref{subsec:cobertura-espacial} y su cambio con el anillo, en
-§\ref{subsec:anillo-cobertura}.
 
 
-La implementación computacional de referencia para este indicador se encuentra
+
+La implementación computacional de este indicador se encuentra
 en el \autoref{anx:indicadores-implementacion} (§\ref{anx:impl-cobertura}).
 
 Este indicador da cumplimiento al Objetivo Específico 4

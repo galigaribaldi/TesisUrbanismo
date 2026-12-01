@@ -7,25 +7,25 @@
 
 \textbf{Fuentes principales:} \citet{allauca2023}; \citet{aldous2019optimal}
 
-La penalización por transferencia es el costo temporal adicional en el que un
+La penalización por transferencia $W_{s,h}$ es el costo adicional en el que un
 usuario incurre al cambiar de una línea o modo de transporte a otro durante su
 viaje. Su correcta modelación es fundamental para que el grafo multimodal
-refleje la experiencia real del usuario: un algoritmo de \dijkstra{} que no
-penalice los transbordos subestimará sistemáticamente los tiempos de viaje en
-rutas que requieren múltiples cambios de línea, induciendo al modelo a preferir
-rutas con transbordos frecuentes que en la práctica resultan más lentas o
+refleje la experiencia del usuario: un algoritmo de \dijkstra{} que no
+penalice los transbordos subestimará  los tiempos de viaje en
+rutas que requieren múltiples cambios de línea o modo, induciendo al modelo a preferir
+rutas con transbordos frecuentes que en la práctica resultan  lentas o
 incómodas.
 
 \citet{allauca2023} justifica la incorporación de pesos compuestos en las
-aristas del grafo dirigido valorado como mecanismo para modelar correctamente el
+aristas de un grafo dirigido valorado como mecanismo para modelar correctamente el
 costo total de cada ruta. La teoría de grafos provee algoritmos exactos de
-caminos mínimos ---específicamente el algoritmo de \dijkstra{} y el algoritmo de
-\floyd{}--- para determinar la ruta óptima entre cada par de nodos una vez que
-los pesos de las aristas reflejan todos los componentes del costo de viaje.
+rutas más cortas, como el algoritmo de \dijkstra{} y el algoritmo de
+\floyd{}, para determinar la ruta más corta entre cada pareja de nodos una vez que
+los pesos de las aristas reflejan  los componentes modelados del costo de viaje.
 
 Las Ecuaciones~\eqref{eq:penalizacion-estatica} y~\eqref{eq:penalizacion-dinamica}
-presentan dos maneras de calcular la penalización. La primera suma un castigo
-fijo por cada transbordo; la segunda da a cada arista de transferencia su propio
+presentan dos maneras de calcular la penalización por transbordo. La primera suma un castigo
+fijo por cada transbordo; la segunda da a cada arco de transferencia su propio
 tiempo de caminata y de espera, y es la que implementa \texttt{VFTModel}
 (§\ref{subsec:fase2-tb}).
 
@@ -38,8 +38,8 @@ tiempo de caminata y de espera, y es la que implementa \texttt{VFTModel}
     \label{eq:penalizacion-estatica}
 \end{equation}
 
-Donde $P_{\text{constante}}$ es un castigo fijo de tiempo por cada transbordo
-(valor de referencia: 12 minutos).
+Donde $P_{\text{constante}}$ es una penalización fija de tiempo por cada transbordo
+(valor de referencia, 12 minutos).
 
 \medskip
 \noindent\textbf{Variante 2 --- Penalización Dinámica (por arista de transferencia):}
@@ -75,14 +75,15 @@ Nodo de transferencia con la descomposición del peso total en sus componentes
 \subsubsection{Nota Metodológica sobre Fuentes de Datos}
 
 El uso de horarios \gtfs{} estáticos para estimar $T_{\text{wait}}$ introduce un
-sesgo conocido: los datos estandarizados representan únicamente horarios
-planificados, no tiempos reales de operación. \citet{fortin2016innovative}
-reconocen esta limitación y señalan que los horarios inscritos pueden ser
+sesgo ya que los datos de frecuencia representan únicamente horarios
+planificados y no tiempos reales de operación. \citet{fortin2016innovative}
+reconocen esta limitación y señalan que las frecuencias publicada en el \gtfs{} pueden ser
 incorrectos debido a la congestión o a errores de codificación. En la
 implementación actual, la penalización se calcula de forma estática como la
-mitad de un intervalo de paso promedio por sistema, tomado del \gtfs{} y el
-mismo a cualquier hora (§\ref{subsec:fase2-tb}), sin calibración con datos
-observados. Como trabajo futuro, esa estimación podría contrastarse con los
+mitad de un intervalo de paso promedio por sistema, ya que se supone que los usuarios 
+llegan a las estaciones o paradas de forma aleatoria y con una distribución normal (REFERENCIA). En este modelo se toman las frecuencias publicadas 
+en el \gtfs{} y se asumen constantes para cualquier periodo del día (§\ref{subsec:fase2-tb}). 
+Como trabajo futuro, esa estimación podría contrastarse con los
 tiempos de espera y caminata que devuelve la Google Maps Directions API en modo
 \texttt{transit}. Repetir las consultas con distintos valores del parámetro
 \texttt{departure\_time} permitiría comparar la penalización entre horas pico y
@@ -91,10 +92,10 @@ valle.
 \subsubsection{Proyección Geográfica al Grafo: el Concepto de \termino{Snapping}}
 \label{subsubsec:snapping}
 
-Los indicadores $T$ y $W_{s,h}$ se calculan sobre nodos del grafo, pero los
-datos de entrada ---paradas \gtfs{} y puntos de transbordo--- son coordenadas
+Los indicadores $T$ y $W_{s,h}$ se calculan sobre los nodos del grafo. 
+Sin embargo, las paradas \gtfs{} y puntos de transbordo son coordenadas
 geográficas que rara vez coinciden con exactitud con algún nodo de la red OSM.
-El \termino{snapping} resuelve esa discrepancia: para cada punto $p$ con
+El \termino{snapping} resuelve esa discrepancia, para cada punto $p$ con
 coordenadas $(lat, lon)$, la operación identifica el nodo más cercano
 $v^* \in \mathcal{V}$ del grafo y lo adopta como representante:
 
@@ -107,7 +108,7 @@ donde $d(p, v)$ es la distancia haversine entre el punto geográfico y el nodo
 del grafo. Sin este paso, el cálculo de $T_{\text{walk}}(s, h)$ sería
 indefinido: el algoritmo no sabría desde qué nodo computar la ruta peatonal
 hacia el andén de destino. El \termino{snapping} constituye así el puente entre
-la representación matemática del grafo y la geografía urbana real de la red,
+la representación matemática del grafo y la geografía urbana  de la red,
 haciendo posible traducir coordenadas de campo en insumos del modelo
 \citep{fortin2016innovative}.
 
