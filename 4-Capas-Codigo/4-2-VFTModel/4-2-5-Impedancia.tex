@@ -7,21 +7,21 @@
 \label{sec:vft-impedancia}
 
 Una vez construido el grafo topológico, el módulo \texttt{VFTImpedanceModel}
-recorre cada arista y le asigna un \textbf{peso temporal en minutos}: el tiempo
-estimado de recorrido que los algoritmos de caminos mínimos utilizarán para
-determinar la ruta más eficiente entre dos estaciones.
+recorre cada arista y le asigna un peso en minutos: el tiempo
+estimado de recorrido que los algoritmos de rutas más cortas utilizarán para
+determinar la ruta más eficiente entre dos estaciones o paradas.
 
 \subsubsection{Distancia Geodésica: Fórmula de Haversine}
 \label{subsec:vft-haversine}
 
 Todos los cálculos de distancia del modelo utilizan la
-\textbf{fórmula de Haversine}, que obtiene la longitud del arco más corto sobre
+fórmula de Haversine, que obtiene la longitud del arco más corto sobre
 la superficie de una esfera entre dos puntos de latitud y longitud conocidos. A
 diferencia de la distancia euclidiana plana, Haversine opera sobre coordenadas
 geográficas reales y produce metros con un error menor al 0.3~\% para distancias
 urbanas dentro de la \zmvm{}.
 
-La fórmula se calcula en dos pasos:
+La fórmula de Haversine se presenta en la Ecuación~\ref{eq:haversine-a} y se calcula en dos pasos:
 
 \begin{equation}
     a = \sin^{2}\!\left(\frac{\Delta\varphi}{2}\right)
@@ -50,9 +50,9 @@ completo se presenta en el Anexo~\ref{anx:vft-codigo}.
 \subsubsection{Coeficiente de Fricción Vial}
 \label{subsec:vft-cf}
 
-El \textbf{Coeficiente de Fricción Vial} ($CF$) traduce el tipo de derecho de
-vía de cada segmento en un penalizador multiplicativo sobre el tiempo de
-traslado. Se obtiene mediante:
+El \textbf{Coeficiente de Fricción Vial} ($CF$) asigna a cada arco en un 
+penalizador multiplicativo sobre el tiempo de
+traslado en función del derecho de vía asignado al arco. Se obtiene mediante:
 
 \begin{equation}
     CF = 1 + \alpha \cdot \beta_{\text{ZMVM}}
@@ -61,7 +61,7 @@ traslado. Se obtiene mediante:
 
 \begin{itemize}
     \item $\alpha \in \{0.0, 0.2, 0.5, 1.0\}$: factor de exposición al tráfico
-    según el tipo de derecho de vía; sus valores son supuestos del autor con
+    según el  derecho de vía; sus valores son supuestos del autor con
     base en las categorías de vía de \citet{sedatu2019manual}.
     \item $\beta_{\text{ZMVM}} = 0.759$: nivel de congestión promedio de la
     Ciudad de México en 2025 (75.9\,\%), expresado como fracción
@@ -72,11 +72,11 @@ La clase \texttt{FrictionCalculator} implementa este cálculo de forma aislada,
 aplicando vía mixta ($CF = 1.759$) como caso conservador por defecto. La
 implementación Python completa se presenta en el Anexo~\ref{anx:vft-codigo}.
 
-\subsubsection{Ecuación VFT: Peso Temporal de Cada Arista}
+\subsubsection{Ecuación VFT: Peso Temporal de Cada arco}
 \label{subsec:vft-ecuacion}
 
-Con la distancia geodésica y el coeficiente de fricción disponibles, el método
-\path{apply_impedance()} asigna el peso temporal a cada arista del grafo:
+Con la distancia Haversine y el coeficiente de fricción disponibles, el método
+\path{apply_impedance()} asigna el peso temporal a cada arco del grafo:
 
 \begin{equation}
     w_{ij} = \frac{d_{ij}}{v_{ij}} \cdot CF_{ij}
@@ -84,23 +84,22 @@ Con la distancia geodésica y el coeficiente de fricción disponibles, el métod
 \end{equation}
 
 \begin{itemize}
-    \item $w_{ij}$: peso de la arista en minutos (tiempo de viaje estimado entre
+    \item $w_{ij}$: peso del arco en minutos (tiempo de viaje estimado entre
     estaciones $i$ y $j$).
     \item $d_{ij}$: distancia real del trazo entre $i$ y $j$ en metros,
     acumulada vértice a vértice sobre el \texttt{MultiLineString} durante la
     construcción del grafo.
     \item $v_{ij}$: velocidad comercial del sistema en metros por minuto:
     $v_{ij} = v_{\text{km/h}} \times (1000/60)$.
-    \item $CF_{ij}$: Coeficiente de Fricción Vial de la arista
+    \item $CF_{ij}$: Coeficiente de Fricción Vial de la arco
     (Ecuación~\ref{eq:vft-cf}).
 \end{itemize}
 
 La implementación Python completa se presenta en el Anexo~\ref{anx:vft-codigo}.
 
-Las aristas de transbordo peatonal quedan excluidas de este proceso porque ya
-recibieron su peso durante la construcción del grafo: su costo suma el tiempo de
-caminata entre estaciones más la espera promedio hasta el siguiente servicio
+Los arcos de transbordo peatonal quedan excluidos de este proceso porque ya
+recibieron su peso durante la construcción del grafo
 (véase la Sección~\ref{subsec:fase2-tb} del
-Capítulo~\ref{ch:analisis-red-actual}). El peso de cada arista —en minutos— es la entrada
-de todos los algoritmos de caminos mínimos ejecutados en los indicadores de
+Capítulo~\ref{ch:analisis-red-actual}). El peso de cada arco  es la entrada
+de todos los algoritmos de rutas más cortas ejecutados en los indicadores de
 Fase~3.

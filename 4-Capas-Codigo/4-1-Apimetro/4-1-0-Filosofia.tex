@@ -5,7 +5,7 @@
 
 La arquitectura computacional de esta investigación se fundamenta en la
 transición hacia herramientas de análisis de acceso abierto, rompiendo con la
-dependencia histórica de ecosistemas de \termino{software} cerrados y onerosos para la
+dependencia  de ecosistemas de \termino{software} cerrados y onerosos para la
 administración pública. Históricamente, la planeación de redes de transporte ha
 estado supeditada al acceso a bases de datos comerciales, como NAVTEQ Map Data
 \citep{navteq2012}, o al uso de plataformas SIG especializadas como TransCAD
@@ -17,21 +17,23 @@ vial libre, permitiendo una construcción transparente de grafos ruteables. Este
 enfoque se alinea con los preceptos de la
 \textbf{Free Software Foundation (FSF)} \citep{fsf2026}, la cual establece que la libertad del
 \termino{software} radica en la capacidad de los usuarios para usar, estudiar, modificar y
-redistribuir las herramientas según las necesidades de la comunidad. En términos
-de planeación urbana, la adopción de esta filosofía permite alcanzar una
+redistribuir las herramientas según las necesidades de la comunidad. 
+
+En términos de planeación urbana, la adopción de la filosofía software libre permite alcanzar una
 soberanía tecnológica, facilitando que las instituciones públicas acumulen
 capacidades analíticas autónomas y reduzcan la brecha de información en las
-periferias urbanas. Consecuentemente, el desarrollo de motores propios como
-\texttt{Apímetro} y \texttt{VFTModel}, basados en lenguajes de programación
-modernos como Go y Python, garantiza que el modelado y la optimización de la red
+periferias urbanas. El desarrollo de motores propios como
+\texttt{Apímetro} y \texttt{VFTModel}, presentados en esta tesis, basados en lenguajes de programación
+modernos como Go y Python, garantiza que el modelado y el análisis de la red
 multimodal de la ZMVM sea un proceso reproducible, transparente y accesible para
-el interés público.
+el  público.
 
-La arquitectura de la investigación se articula en tres capas tecnológicas
+La arquitectura del software presentado en esta tesis
+e articula en tres capas tecnológicas
 interdependientes, cuya interacción se resume en la
-Figura~\ref{fig:macro-arquitectura-stack}: \texttt{Apímetro} como capa de ingesta y
-datos; \texttt{VFTModel} como motor analítico; y
-\texttt{Transport-gis-zmvm-mjg} como interfaz cartográfica de presentación. Los
+Figura~\ref{fig:macro-arquitectura-stack}. \texttt{Apímetro} es la capa de ingesta y
+datos; \texttt{VFTModel} es un motor analítico; y
+\texttt{Transport-gis-zmvm-mjg} es una interfaz cartográfica de presentación de resultados. Los
 capítulos siguientes desarrollan cada capa en detalle.
 
 \begin{figure}[H]

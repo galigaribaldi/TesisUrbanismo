@@ -10,12 +10,12 @@
 \label{subsec:vft-geom-networkx}
 
 El módulo central de \texttt{VFTModel} es la clase \texttt{VFTGraphBuilder}, responsable
-de transformar las geometrías \geojson{} en un \textbf{dígrafo} representado
+de transformar las geometrías \geojson{} en un grafo dirigido representado
 mediante la biblioteca \textbf{NetworkX} de Python \citep{hagberg2008networkx}.
 La construcción opera en dos fases internas:
 
 \begin{description}
-    \item[\textbf{Fase 1 — Registro de estaciones (nodos):}]
+    \item[\textbf{Fase 1 — Registro de estaciones y paradas (nodos):}]
     Cada estación del \geojson{} se convierte en un nodo del grafo,
     identificado por sus coordenadas geográficas (longitud, latitud) y
     enriquecido con sus atributos operativos: nombre, sistema de transporte,
@@ -27,20 +27,20 @@ La construcción opera en dos fases internas:
     detectando qué estaciones se encuentran sobre el trazo mediante una
     estructura de búsqueda espacial (\termino{KDTree}) con una tolerancia de
     50~m. Por cada par de estaciones consecutivas detectadas, crea una arista
-    con la distancia real acumulada a lo largo del trazo —no la distancia en
-    línea recta entre las estaciones—. Esta distinción resulta especialmente
+    con la distancia real acumulada a lo largo del trazo, no la distancia euclidiana entre las estaciones. Esta distinción entre la distancia real y
+    la euclidiana es
     relevante en sistemas como \textsc{rtp} y Corredores Concesionados, cuyos
-    trazos urbanos pueden superar con amplitud la cuerda directa entre paradas.
+    trazos urbanos pueden superar con amplitud las distancia euclidiana.
 \end{description}
 
 \subsubsection{Snapping Lógico Geográfico}
 \label{subsec:vft-snapping}
 
-En el modo de integración realista (\texttt{REALISTIC\_INTEGRATION}), el
-constructor agrega aristas adicionales de \textbf{transbordo peatonal} entre
+En el módulo de integración realista (\texttt{REALISTIC\_INTEGRATION}), el
+constructor agrega arcos adicionales de transbordo peatonal entre
 estaciones de distintos sistemas que se encuentran dentro de una distancia
-configurable. Este proceso —denominado \termino{Snapping Lógico Geográfico}—
-representa el comportamiento real del pasajero, que puede caminar de una
+caminable. Este proceso, denominado \termino{Snapping Lógico Geográfico},
+representa el comportamiento  del pasajero, que puede caminar de una
 estación a otra aunque no estén formalmente conectadas en los datos oficiales.
 
 % --- BLOQUE DE IMÁGENES DEL PROCESO DE SNAPPING ---
@@ -75,15 +75,15 @@ estación a otra aunque no estén formalmente conectadas en los datos oficiales.
 \end{figure}
 % --------------------------------------------------
 
-La tolerancia de transbordo se selecciona a partir de seis umbrales estadísticos
+La tolerancia de transbordo se selecciona a partir de seis umbrales 
 derivados del análisis de las distancias reales entre estaciones de la red
 metropolitana, cuyas definiciones se presentan en el
 Cuadro~\ref{tab:vft-umbrales}.
 
 \begin{table}[H]
     \centering
-    \caption[Umbrales estadísticos de transbordo peatonal en \texttt{VFTModel}]{Umbrales
-    estadísticos de tolerancia para el \termino{Snapping Lógico Geográfico}.
+    \caption[Umbrales  de transbordo peatonal en \texttt{VFTModel}]{Umbrales
+     de tolerancia para el \termino{Snapping Lógico Geográfico}.
 El umbral \texttt{Q1} (85~m) es el recomendado para integración conservadora;
     \texttt{Q2} (180~m) integra la mayoría de los \textsc{cetram}s formales.}
     \label{tab:vft-umbrales}
@@ -105,14 +105,14 @@ El umbral \texttt{Q1} (85~m) es el recomendado para integración conservadora;
 
 El grafo de la \zmvm{} en configuración
 \texttt{REALISTIC\_\allowbreak{}INTEGRATION Q1} resultante contiene
-\textbf{11{,}115 nodos topológicos} y \textbf{45{,}517 aristas} —25{,}025 de
-tránsito y 20{,}492 de transbordo peatonal generadas algorítmicamente—, tras
+\textbf{11{,}115 nodos } y \textbf{45{,}517 arcos} donde 25{,}025 son 
+tramos entre paradas o estaciones de algun modo y 20{,}492 arcos representan un transbordo peatonal, tras
 eliminar 1{,}530 aristas que superaron el umbral de falsa conexión de 5~km.
 
 El Anexo~\ref{anx:vft-codigo} reproduce los registros de construcción de una
-corrida anterior, la del 2026-04-18, como muestra de las fases del proceso. Ese
-grafo cerró con 45{,}679 aristas; las cifras de arriba son las de la corrida
-vigente, del 2026-10-04. La implementación íntegra de \texttt{VFTGraphBuilder},
+corrida a manera de ejemplo de las fases del proceso \texttt{REALISTIC\_\allowbreak{}INTEGRATION Q1}. El 
+grafo presentado en el Anexo~\ref{anx:vft-codigo} cerró con 45{,}679 aristas. 
+La implementación íntegra de \texttt{VFTGraphBuilder},
 con la lógica \termino{KDTree} y el cálculo de \termino{boarding cost} en los
 transbordos peatonales, está en el Anexo~\ref{anx:vft-graphbuilder}.
 
@@ -124,21 +124,21 @@ determinan si se generan o no las aristas de transbordo peatonal:
 
 \begin{description}
     \item[\texttt{STRICT\_TOPOLOGY}:]
-    Construye el grafo matemático puro: únicamente las aristas de tránsito
+    Construye el grafo únicamente con las aristas de tránsito
     definidas explícitamente por las rutas del \geojson{}. No agrega conexiones
-    entre sistemas distintos. Útil para analizar la topología interna de cada
-    línea en aislamiento o para verificar que el grafo refleja exactamente los
+    entre sistemas distintos. Este grafo es útil para analizar la topología interna de cada
+    línea en aislamiento o para verificar que el grafo representa exactamente los
     trazos geográficos.
 
     \item[\texttt{REALISTIC\_INTEGRATION}:]
     Además de las aristas de tránsito, genera las aristas de transbordo peatonal
     entre estaciones próximas de distintos sistemas. El costo de cada arista
-    incluye el tiempo de caminata —a 5~km/h, según el límite superior establecido
-    por \citet{sedatu2019manual}— más la espera promedio del siguiente servicio
+    incluye el tiempo de caminata a 5~km/h, según el límite superior establecido
+    por \citet{sedatu2019manual} más la espera promedio del modo
     ($F_v / 2$). Este modo es el utilizado en todos los cálculos de indicadores
     presentados en el Capítulo~\ref{ch:analisis-red-actual}.
 \end{description}
 
-Con el grafo topológico construido y los modos de operación definidos, el paso
-siguiente es asignar a cada arista un peso temporal mediante el motor de
+Con el grafo topológico construido y los modos  definidos, el paso
+siguiente es asignar a cada arco un peso  mediante el motor de
 impedancia.

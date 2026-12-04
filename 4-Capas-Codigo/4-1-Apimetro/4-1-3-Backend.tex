@@ -5,25 +5,21 @@
 
 El servicio de \texttt{Apímetro} está construido en \textbf{Go}, lenguaje
 compilado con el rendimiento necesario para atender consultas concurrentes sobre
-el grafo metropolitano. La arquitectura interna —framework web, patrón de diseño
-y configuración de entorno Docker— se documenta en el
+el grafo metropolitano. La arquitectura interna (framework web, patrón de diseño
+y configuración de entorno Docker) se documenta en el
 Anexo~\ref{anx:apimetro-backend}.
 
 \phantomsection\label{subsubsec:estructuraEndpoints}
 
 La decisión de arquitectura más relevante de \texttt{Apímetro} no es tecnológica
-sino metodológica: ¿debe cada herramienta que necesita datos de la red
-procesarlos desde cero, o conviene que exista un servicio centralizado que los
-prepare una sola vez?
-
-El modelo adoptado es el del
-\textbf{\termino{Software as a Service} (\textsc{saas})}: \texttt{Apímetro}
+sino metodológica. El modelo adoptado es el del
+\textbf{\termino{Software as a Service} (\textsc{saas})}. \texttt{Apímetro}
 ingesta los archivos \gtfs{} oficiales, aplica el proceso de normalización y
-almacena el resultado. A partir de ese punto, cualquier cliente —
-\texttt{VFTModel}, un visor web, un script de análisis— consulta la \api{} REST
+almacena el resultado. A partir de ese punto, cualquier cliente (
+\texttt{VFTModel}, un visor web, un script de análisis) consulta la \api{} REST
 y recibe geometrías con atributos operativos ya integrados
 \citep{cabrera2026VFTModel}. Sin este principio, cada ejecución de
-\texttt{VFTModel} requeriría releer los mismos archivos de la \textsc{adip},
+\texttt{VFTModel} requeriría releer los mismos archivos de la Agencia Digital de Innovación Pública (\textsc{adip}),
 multiplicando el tiempo de cómputo y abriendo margen a inconsistencias entre
 corridas.
 
@@ -39,5 +35,5 @@ entidades del modelo relacional:
     demarcación territorial.
 \end{itemize}
 
-El formato de estas respuestas —y la razón de preferir GeoJSON sobre GeoPackage—
+El formato de estas respuestas y la razón de preferir GeoJSON sobre GeoPackage
 se desarrolla en la sección~\ref{subsec:estructura-geojson}.

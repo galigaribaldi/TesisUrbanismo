@@ -12,41 +12,45 @@ es arbitraria: cada formato responde al tipo de herramienta que lo consumirá en
 la cadena de procesamiento.
 
 \begin{itemize}
-    \item \textbf{Métricas tabulares (\textsc{json}):} listas de estaciones o
-    pares origen-destino ordenados por su puntuación en el indicador calculado.
-    Permiten identificar de inmediato los nodos más relevantes ---los
-    Macro-Hubs con mayor Fuerza Capilar, los corredores con mayor
-    factor de desviación--- sin necesidad de procesar geometrías. Son el
+    \item \textbf{Métricas tabulares (\textsc{json}):} listas de paradas, estaciones o
+    pares origen-destino ordenados por su valor en el indicador calculado.
+    Permiten identificar de inmediato los nodos más relevantes, por ejemplo, los
+    Macro-Hubs con mayor Fuerza Capilar o los corredores con mayor
+    factor de desviación sin necesidad de procesar geometrías. Son el
     insumo directo para las tablas y gráficas del
     Capítulo~\ref{ch:analisis-red-actual}.
 
     \item \textbf{Geometrías geoespaciales (\geojson{}):} para los indicadores
-    que implican recorridos en red, la respuesta incluye la trayectoria real
+    que implican recorridos en red, la respuesta incluye la trayectoria
     sobre la red y la línea recta teórica entre origen y destino. Al mantener
     el estándar \geojson{}, estas geometrías son compatibles de forma directa
     con la capa de visualización \texttt{Transport-gis-zmvm-mjg}
     (§\ref{sec:transport-gis}), que las traduce en cartografía interpretable.
-    La lógica de serialización de cada capa —incluyendo los clasificadores
-    cualitativos de cobertura, capilaridad y desviación— se detalla en el
+    La lógica de serialización de cada capa, incluyendo los clasificadores
+    cualitativos de cobertura, capilaridad y desviación, se detalla en el
     Anexo~\ref{anx:vft-geolayers}.
 \end{itemize}
 
-La especificación técnica de los endpoints ---rutas, métodos y estructura de
-cada respuesta--- se presenta en el Cuadro~\ref{tab:vft-endpoints} del
-Anexo~\ref{anx:vft-api}. Ejemplos con valores de referencia para cada indicador
-implementado se presentan a partir del §\ref{anx:vft-out-cobertura} del mismo
+
+La especificación técnica de los puntos de acceso a la API
+(\termino{endpoints}), incluyendo las rutas de acceso, los
+métodos de solicitud y la estructura de las respuestas,
+se presenta en el Cuadro~\ref{tab:vft-endpoints} del
+Anexo~\ref{anx:vft-api}. Los ejemplos de las respuestas
+correspondientes a cada indicador implementado se presentan
+a partir de la sección~\ref{anx:vft-out-cobertura} del mismo
 anexo.
 
-Con esta entrega, \texttt{VFTModel} cumple su papel dentro de la herramienta: es la capa
-de cálculo. \texttt{Apímetro} produce la información de base ---afluencia, rutas y
-estaciones--- y \texttt{Transport-gis-zmvm-mjg} produce los mapas; entre ambas, \texttt{VFTModel}
-convierte el grafo de transporte en valores numéricos: impedancias, factores de
-desviación, Fuerza Capilar, tiempos de viaje e intermediación. Esos valores
+En resumen, 
+\texttt{Apímetro} produce la información de base sobre afluencia, rutas y
+estaciones y \texttt{Transport-gis-zmvm-mjg} produce los mapas mientas que \texttt{VFTModel}
+obtiene del grafo asociado a la red de transporte indicadores como: impedancias, factores de
+desviación, Fuerza Capilar, tiempos de viaje e intermediación. Esos indicadores
 todavía no son un diagnóstico urbano. El Capítulo~\ref{ch:analisis-red-actual}
 los presenta como resultados demostrativos sobre la red actual, y el
 Capítulo~\ref{ch:analisis-red-anillo} los interpreta al comparar esa red con el
-escenario del anillo periférico. Para la planeación, su utilidad está en esa
-comparación: con los mismos cálculos se pueden contrastar corredores entre sí y
+escenario supuesto de hacer una ruta de transporte masivo sobre el anillo periférico. 
+La herramienta que aqui se propone es util para planeadores pues permite contrastar corredores entre sí y
 estimar el efecto de una ruta nueva antes de construirla. El siguiente paso de
 la cadena es \texttt{Transport-gis-zmvm-mjg}, que recibe las geometrías de \texttt{VFTModel} y
 las convierte en cartografía para el análisis urbano de la red metropolitana.

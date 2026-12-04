@@ -3,8 +3,8 @@
 \subsection{Salidas estructurales: elección del formato de intercambio}
 \label{subsec:estructura-geojson}
 
-Los datos geoespaciales de la red de transporte metropolitana pueden
-distribuirse en tres formatos vectoriales de uso extendido en el ámbito urbano:
+Los datos geoespaciales de la red de transporte de la \zmvm{} pueden
+distribuirse en tres formatos vectoriales de uso extendido:
 el \textit{Shapefile} (\textsc{shp}), el \textit{GeoPackage} y el
 \textit{GeoJSON}. Cada uno responde a un contexto de uso distinto
 \citep{longley2015}, como se sintetiza en la
@@ -47,22 +47,22 @@ Tabla~\ref{tab:formatos-geoespaciales}.
     \label{tab:formatos-geoespaciales}
 \end{table}
 
-El \textit{Shapefile} continúa presente en entregas de datos institucionales en
-México —archivos de \textsc{inegi}, \textsc{adip} y \textsc{semovi} llegan con
-frecuencia en este formato—, por lo que su lectura sigue siendo parte del
+El \textit{Shapefile} está presente en entregas de datos institucionales en
+México (archivos de \textsc{inegi}, \textsc{adip} y \textsc{semovi} llegan con
+frecuencia en este formato), por lo que su lectura sigue siendo parte del
 repertorio cotidiano del urbanista. Sin embargo, para un servicio de datos en
 red como \texttt{Apímetro}, el \textit{GeoJSON} ofrece dos ventajas
-estructurales sobre sus alternativas: es texto plano —cualquier corrupción se
+estructurales sobre sus alternativas. Es texto plano  por lo que cualquier corrupción se
 manifiesta como un error de parseo inmediato, mientras que un archivo binario
-dañado puede aparentar ser válido hasta que se intenta abrir en el \textsc{sig}—
-y es consumible directamente por herramientas web y entornos de programación sin
+dañado puede aparentar ser válido hasta que se intenta abrir en el \textsc{sig}. Además, 
+ es consumible directamente por herramientas web y entornos de programación sin
 conversión previa \citep{butler2016geojson}. Para el urbanista que trabaja en
 escritorio, la conversión de \textit{GeoJSON} a \textit{GeoPackage} es una
 operación de una sola línea en Python con la biblioteca \textit{GeoPandas}
 \citep{tycgis2025}, lo que preserva la interoperabilidad con \textsc{qgis} sin
 sacrificar las ventajas del formato de intercambio. Las métricas operativas
-necesarias para el motor \texttt{VFTModel} —velocidad promedio, frecuencia y
-capacidad del vehículo— viajan integradas en las \textit{properties} de cada
+necesarias para el motor \texttt{VFTModel} como la velocidad promedio, frecuencia y
+capacidad del vehículo viajan integradas en las propiedades de cada
 objeto GeoJSON, eliminando el procesamiento adicional de cruce entre archivos
 \citep{cabrera2026VFTModel}.
 
@@ -80,15 +80,15 @@ objeto GeoJSON, eliminando el procesamiento adicional de cruce entre archivos
 
 \texttt{Apímetro} ofrece dos tipos de respuesta según lo que el investigador o
 la herramienta necesite, como ilustra la
-Figura~\ref{fig:apimetro-salidas-tipos} . La primera —el JSON descriptivo— devuelve
+Figura~\ref{fig:apimetro-salidas-tipos}. En la primera el JSON descriptivo devuelve
 únicamente atributos alfanuméricos: nombre comercial de cada línea, sistema,
 color institucional y año de inauguración \citep{bray2017json}. No contiene
 geometría. Es la «ficha técnica» de la red, adecuada para poblar tablas
 comparativas o configurar la simbología de un visor sin necesidad de transferir
 coordenadas.
 
-El campo \texttt{clasificacion} —que distingue infraestructura existente, futura
-o eliminada según los datos de la \textsc{adip} \citep{adip_gtfs_2024}— es el
+En la segunda respuesta el campo \texttt{clasificación} que distingue infraestructura existente, futura
+o eliminada según los datos de la \textsc{adip} \citep{adip_gtfs_2024} es el
 insumo que habilita a \texttt{VFTModel} para comparar la red actual con
 escenarios de expansión \citep{cabrera2026VFTModel}. Los ejemplos completos de
 ambas salidas se presentan en el Anexo~\ref{anx:apimetro-salidas}.

@@ -8,10 +8,10 @@
 
 \texttt{VFTModel} (\termino{Vanishing Fig-Tree Model}) es el segundo componente
 de la arquitectura de código de esta investigación. Si \texttt{Apímetro} cumple
-la función de fuente de datos —exponiendo la geometría de la red de transporte
-mediante una \api{} \textsc{rest}—, \texttt{VFTModel} es el \textbf{motor analítico} que
+la función de fuente de datos, exponiendo la geometría de la red de transporte
+mediante una \api{} \textsc{rest}, \texttt{VFTModel} es el \textbf{motor analítico} que
 consume esos datos, los transforma en una estructura matemática de grafos y
-ejecuta los algoritmos que producen los indicadores topológicos presentados en
+ejecuta  algoritmos que producen los indicadores topológicos presentados en
 el Capítulo~\ref{ch:analisis-red-actual}.
 
 \begin{figure}[htbp]
@@ -26,10 +26,10 @@ el Capítulo~\ref{ch:analisis-red-actual}.
 \subsection{Contexto y Motivación}
 \label{subsec:vft-contexto}
 
-La \zmvm{} alberga una de las redes de transporte público más heterogéneas del
-mundo: desde el Metro, que opera en vías exclusivas subterráneas a velocidades
-comerciales de hasta 36~km/h, hasta los Corredores Concesionados que comparten
-carril con el automóvil particular y absorben la saturación vial de la ciudad.
+La \zmvm{} alberga una  rede de transporte público  heterogénea: 
+desde el Metro, que opera en vías exclusivas subterráneas, a nivel de piso y elevadas a velocidades
+comerciales de hasta 36~km/h, hasta los corredores concesionados que comparten
+carril con tránsito de la ciudad.
 Esta diversidad opera simultáneamente como fortaleza y como desafío analítico.
 Contabilizar kilómetros de línea o número de estaciones no es suficiente para
 determinar si la red es eficiente: un sistema puede tener muchas estaciones y
@@ -37,10 +37,10 @@ aun así obligar a sus usuarios a recorrer trayectos tortuosos, o concentrar tod
 la conectividad en grandes nodos de transbordo mientras las zonas periféricas
 quedan sin alimentación capilar adecuada.
 
-\texttt{VFTModel} nace como respuesta a esta necesidad: un motor analítico de código
+\texttt{VFTModel} nace como respuesta a la necesidad de tener un motor analítico de código
 abierto y matemáticamente fundamentado, capaz de cuantificar la eficiencia
 estructural de la red mediante indicadores topológicos derivados de la teoría de
-grafos \citep{newman2010networks}. Su diseño prioriza la reproducibilidad:
+grafos \citep{newman2010networks}. Su diseño prioriza la reproducibilidad donde
 cualquier investigador con acceso a datos \gtfs{} de una red urbana puede
 replicar el análisis siguiendo la guía del Anexo~\ref{anx:vft-replicabilidad}.
 El modelo transforma los datos geográficos del sistema metropolitano en una
@@ -52,7 +52,7 @@ evaluar la conectividad del sistema e identificar nodos vulnerables.
 \label{subsec:vft-nombre}
 
 La denominación \termino{Vanishing Fig-Tree} —árbol de higuera en desaparición o
-Modelo de la Higuera Evanescente— es una metáfora del comportamiento topológico
+Modelo de la Higuera Evanescente— es una metáfora del 
 de una red de transporte fragmentada.
 \\
 \termino{Vanishing Fig-Tree Model} se basa en dos referencias clave en
@@ -148,7 +148,7 @@ quedan aisladas funcionalmente del resto del sistema, aunque sigan figurando en
 los mapas oficiales.
 
 El modelo propone medir precisamente esta fragilidad estructural mediante
-indicadores que capturen tanto la conectividad interna de los nodos —la
-\termino{Fuerza Capilar}— como la eficiencia de los recorridos reales frente a
-la distancia teórica mínima —el \termino{Factor de Desviación}—, y el impacto
+indicadores que capturen tanto la conectividad interna de los nodos con la
+\termino{Fuerza Capilar}, la eficiencia de los recorridos reales frente a
+la distancia teórica mínima con el \termino{Factor de Desviación}, y el impacto
 que tendría la pérdida de un nodo crítico sobre el sistema en su conjunto.

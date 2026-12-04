@@ -28,7 +28,7 @@ Como se observa en la Figura \ref{fig:diagrama-er}, el modelo se articula bajo
 los siguientes componentes:
 
 \begin{itemize}
-\item \textbf{Estaciones:} nodos puntuales de la red con atributos de
+\item \textbf{Estaciones:} nodos  de la red con atributos de
 conectividad, sistema de transporte y ubicación administrativa.
 \item \textbf{Líneas:} trazos de los ramales con las métricas operativas
 necesarias para el cálculo posterior (velocidad promedio, frecuencia de paso,
@@ -43,7 +43,7 @@ metropolitano.
 
 \phantomsection\label{subsubsec:DefinicionSQL}
 
-Cada una de las tres tablas del esquema responde a una pregunta geográfica
+Cada una de las tres tablas (X, Y y Z) del esquema X responde a una pregunta geográfica
 concreta sobre la red:
 
 \begin{itemize}
@@ -57,8 +57,8 @@ concreta sobre la red:
     opera? Cada registro contiene el trazo geométrico del servicio y, de forma
     integrada, los atributos que \texttt{VFTModel} necesita para ponderar el
     grafo: velocidad promedio, frecuencia de paso y capacidad del vehículo.
-    Guardar estas métricas junto a la geometría —y no en una hoja de cálculo
-    separada— es lo que hace posible el cálculo de indicadores como la
+    Guardar estas métricas junto a la geometría 
+    es lo que hace posible el cálculo de indicadores como la
     \textbf{Fuerza Capilar ($FC$)} y el \textbf{Tiempo de Viaje ($T$)} sin
     procesamiento adicional.
 
@@ -68,7 +68,8 @@ concreta sobre la red:
     la periferia sur u oriente de la \zmvm.
 \end{itemize}
 
-Las tres tablas comparten una proyección geográfica unificada (\textbf{WGS~84})
-e índices espaciales que hacen las consultas de ruteo eficientes. La definición
+
+Las tres tablas comparten una la proyección geográfica \textbf{WGS 84 / UTM zone 14N} (EPSG:32614) 
+e índices espaciales que hacen que las consultas sean más ágiles. La definición
 completa del esquema \textsc{sql} se encuentra en el
 Anexo~\ref{anx:apimetro-sql}.

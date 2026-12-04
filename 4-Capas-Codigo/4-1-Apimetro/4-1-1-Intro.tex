@@ -38,8 +38,8 @@ geográfica (SIG).
 \subsection{Normalización: una sola red a partir de fuentes dispersas}
 \label{subsec:apimetro-normalizacion}
 
-La red de transporte de la \zmvm{} no llega al investigador como un dato único y
-coherente. Es, en cambio, la intersección de al menos tres fuentes
+La red de transporte de la \zmvm{} no se obtiene como un dato único y
+coherente. Desde el punto de vista del autor es la intersección de al menos tres fuentes
 institucionales con formatos y esquemas propios que no fueron diseñados para
 operar conjuntamente:
 
@@ -59,9 +59,8 @@ Sin un proceso previo de homologación, el cruce directo entre estas fuentes
 produce inconsistencias: estaciones sin línea asignada, trazos que caen fuera de
 todo polígono administrativo, o atributos de operación sin un nodo de referencia
 en el grafo. La \textbf{normalización} \citep{ramakrishnan2003, postgresql2024}
-—descrita en la sección~\ref{subsubsec:glosario-normalizacion}— es, por eso, el
-núcleo conceptual del módulo de ingesta; no un detalle técnico, sino la
-condición que hace posible el cálculo topológico posterior.
+ descrita en la sección~\ref{subsubsec:glosario-normalizacion}— es el
+núcleo conceptual del módulo \texttt{Apímetro}.
 
 \subsection{Flujo de trabajo: entrada, proceso y salida}
 \label{subsec:apimetro-flujo}
@@ -70,16 +69,16 @@ Una vez establecida la necesidad de normalizar, el funcionamiento de
 \texttt{Apímetro} puede describirse en tres etapas sucesivas:
 
 \begin{itemize}
-    \item \textbf{Entrada:} las tres fuentes heterogéneas ingresan en sus
-    formatos nativos —archivos \gtfs{} en texto plano, polígonos \texttt{SHP} y
-    tablas operativas—, sin modificación previa de parte del investigador.
+    \item \textbf{Entrada:} las tres fuentes heterogéneas , archivos \gtfs{} en texto plano, polígonos \texttt{SHP} y
+    tablas operativas, ingresan en sus
+    formatos nativos sin modificación.
 
     \item \textbf{Proceso
     \footnote{En esta investigación se adopta la denominación
     \textit{Extraction, Treatment and Liberation} para enfatizar el carácter
     transformativo y de acceso abierto; el acrónimo estándar de la industria
     es «\textit{Extract, Transform, Load}».}
-    (ETL):} un módulo de ingesta lee, homologa y escribe los datos en un
+    (ETL):} un módulo de ingesta de Apímetro lee, homologa y escribe los datos en un
     esquema relacional unificado dentro de una base de datos
     \textbf{PostgreSQL/PostGIS}. La implementación técnica de este esquema se
     documenta en el Anexo~\ref{anx:apimetro-sql}.
@@ -87,9 +86,9 @@ Una vez establecida la necesidad de normalizar, el funcionamiento de
     \item \textbf{Salida:} una \api{} REST expone los datos normalizados en
     formato \textbf{GeoJSON}, listos para ser consumidos directamente por
     \texttt{VFTModel} o por cualquier visor cartográfico. La elección de
-    GeoJSON sobre el formato \textit{GeoPackage} —el contenedor binario que
-    emplea \textsc{qgis} en escritorio— obedece a su menor peso en disco y a su
-    compatibilidad nativa con herramientas web; las implicaciones prácticas se
+    GeoJSON sobre el formato \textit{GeoPackage} (el contenedor binario que
+    emplea \textsc{qgis} en escritorio) obedece a su menor peso en disco y a su
+    compatibilidad nativa con herramientas web. Las implicaciones prácticas de esta elección se
     desarrollan en la sección~\ref{subsec:estructura-geojson}.
 \end{itemize}
 

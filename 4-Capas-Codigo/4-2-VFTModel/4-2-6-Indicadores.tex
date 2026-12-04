@@ -50,7 +50,7 @@ Anexo~D.
 
 \subsubsection*{Fase~I — Diagnóstico espacial de la red}
 
-Sin necesidad de ponderar aristas, los tres primeros indicadores describen la
+Sin necesidad de ponderar arcos, los tres primeros indicadores describen la
 red tal como existe en el territorio. Su pregunta de fondo es espacial: ¿dónde
 llega el transporte, qué tan bien alimentados están sus nodos principales y qué
 tan directas resultan sus rutas?
@@ -62,38 +62,43 @@ tan directas resultan sus rutas?
     evaluar la pertinencia de un corredor anillar perimetral
     (§\ref{subsec:indicador-cobertura}; §\ref{anx:impl-cobertura}).
 
-    \item \textbf{Fuerza Capilar ($FC$):} para cada nodo del grafo, cuenta las
-    aristas que llegan a él o salen de él (caso $w_{ij} = 1$ de la definición
-    general); la versión $FC_H$ agrupa los nodos a 100~m o menos en
+    \item \textbf{Fuerza Capilar ($FC$):} para cada nodo del grafo, cuenta el grado del nodo, es decir, 
+    \item el número de arcos que llegan a él o salen de él 
+    \item (caso $w_{ij} = 1$ de la definición
+    general). $FC_H$ agrupa los nodos a 100~m o menos en
     Macro-Hubs. Los nodos y complejos con mayor $FC$ concentran la mayor
     presión de demanda capilar y son los candidatos más urgentes para una
     expansión en red (§\ref{subsec:alimentacion-capilar}; §\ref{anx:impl-capilar}).
 
-    \item \textbf{Factor de Desviación ($DI$):} cociente entre la longitud
-    real del recorrido en red y la distancia en línea recta entre dos puntos.
-    Cuando el valor es alto, la red obliga rodeos apreciables; el tiempo de
-    viaje percibido supera con creces lo que la velocidad nominal sugeriría
+    \item \textbf{Factor de Desviación ($DI$):} cociente entre 
+    de la distancia recorrida en la red y la distancia 
+    euclidiana entre dos estaciones o paradas.
+    
+    Cuanto mas grande sea $DI$ implica que el recorrido sobre la red es mucho más 
+    largo que la distancia ecuclidiana, lo que indica que la ruta no es directa
     (§\ref{subsec:ruta-directa}; §\ref{anx:impl-detour}).
 \end{itemize}
 
 \subsubsection*{Fase~II — Calibración del grafo ponderado}
 
-El grafo geométrico de la Fase~I no contiene aún información sobre cuánto tiempo
-tarda un viaje real. La Fase~II lo pondera: dos indicadores traducen condiciones
-operativas concretas —fricción de la vía y tiempos de espera en transbordo— en
-costos temporales sobre cada arista.
+El grafo  de la Fase~I no contiene  información sobre cuánto tiempo
+tarda un viaje. En la Fase~II  dos indicadores traducen 
+la fricción de la vía y tiempos de espera en transbordo en
+costos temporales sobre cada arco.
 
 \begin{itemize}
-    \item \textbf{Coeficiente de Fricción Vial ($CF_h$):} según el tipo de
-    derecho de vía de cada segmento —exclusivo, confinado, compartido o
-    mixto—, aplica un multiplicador sobre la velocidad nominal del sistema,
+    \item \textbf{Coeficiente de Fricción Vial ($CF_h$):} según el 
+    derecho de vía (exclusivo, confinado, compartido o
+    mixto) de cada segmento —— 
+    se aplica un multiplicador sobre la velocidad de diseño del sistema,
     incorporando el índice de saturación vial de la \zmvm{}. Su cálculo se
     describió en §\ref{subsec:vft-cf}; la definición conceptual está en
     §\ref{subsec:friccion-vial} y el código de producción en §\ref{anx:vft-codigo}.
 
     \item \textbf{Penalización por Transferencia ($W_{s,h}$):} a diferencia del
-    tiempo de caminata —ya incluido en las aristas de transbordo—, este
-    indicador añade la espera al siguiente servicio. La implementación en esta
+    tiempo de caminata  incluido en los arcos de transbordo, este
+    indicador añade la espera en la paradas o estaciones. 
+    La implementación en esta
     versión del modelo es parcial; los resultados disponibles se presentan en
     §\ref{subsec:fase2-tb}. Definición en
     §\ref{subsec:penalizacion-transferencia}; prototipo en
@@ -102,35 +107,36 @@ costos temporales sobre cada arista.
 
 \subsubsection*{Fase~III — Análisis de rutas y nodos críticos}
 
-Con el grafo ponderado disponible, la Fase~III responde las preguntas de mayor
-peso urbanístico: ¿cuánto tarda en promedio un viaje en la red?, y ¿qué
+Con el grafo ponderado disponible, la Fase~III responde a preguntas importantes
+para el usuario y el operador: ¿cuánto tarda en promedio un viaje en la red?, y ¿qué
 estaciones son estructuralmente indispensables para el funcionamiento del
 sistema?
 
 \begin{itemize}
     \item \textbf{Tiempo de Viaje Promedio ($T$):} promedia los tiempos de
-    recorrido óptimo entre todos los pares de estaciones de la red. Es la
+    más cortos entre todos los pares de estaciones o paradas de la red. Es una
     métrica sintética de eficiencia global del sistema: a menor $T$, mejor
     conectividad. Sus resultados se presentan en el Cap.~\ref{ch:analisis-red-actual}
     (§\ref{subsec:tiempo-viaje}; §\ref{anx:impl-tiempo}).
 
     \item \textbf{Centralidad de Intermediación ($B(v)$):} identifica cuáles
-    estaciones aparecen con mayor frecuencia en los caminos mínimos de la red.
-    Un nodo con $B(v)$ elevado concentra flujos desproporcionados; su
-    saturación o falla tiene consecuencias que se extienden por toda la red
+    estaciones aparecen con mayor frecuencia en las rutas más cortas de la red.
+    Un nodo con $B(v)$ elevado  significa que el nodo pertencen a un gran número 
+    de rutas más cortas por lo que su
+    saturación o falla tiene consecuencias en muchas rutas de la red.
     (§\ref{subsec:centralidad-intermediacion}; §\ref{anx:impl-betweenness}).
 \end{itemize}
 
 \subsubsection*{Fase~IV — Estrés topológico}
 
-La última fase cuantifica la fragilidad de la red ante la pérdida de nodos
-críticos. Se trata del único indicador que no pudo implementarse ni validarse
+La  Fase IV cuantifica la fragilidad de la red ante la pérdida de nodos
+con Centralidad de Intermediación $B(v)$ alta. Se trata del único indicador que no pudo implementarse ni validarse
 empíricamente en el presente estudio:
 
 \begin{itemize}
     \item \textbf{Robustez Geométrica ($\Delta E$):} mide la diferencia de
-    eficiencia global de la red antes y después de remover una estación de alta
-    centralidad. Responde a la pregunta: ¿cuánto se degrada la conectividad si
+    eficiencia global de la red antes y después de remover una estación o parada 
+    con Centralidad de Intermediación alta. Responde a la pregunta: ¿cuánto se degrada la conectividad si
     Pantitlán o Indios Verdes queda fuera de servicio? Por los tiempos y el
     alcance del presente trabajo, su cálculo queda propuesto como línea
     prioritaria de investigación futura. La definición formal se preserva en
